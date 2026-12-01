@@ -47,9 +47,13 @@ def parse_social_text(text: str, source_url: str = "") -> dict:
     lines = [l.strip() for l in text.splitlines() if l.strip()]
     title = lines[0][:120] if lines else "Oferta importada"
     salary = ""
-    m = re.search(r"S/\.?\s?[\d\.,]+(?:\s*[-–]\s*[\d\.,]+)?", text)
+    m = re.search(r"(?:S/\.?|USD)\s?[\d\.,]+(?:\s*[-–]\s*[\d\.,]+)?", text)
     if m:
         salary = m.group(0)
+    else:
+        m = re.search(r"[\d\.,]+\s?soles", text, re.I)
+        if m:
+            salary = m.group(0)
     coords = PIURA_COORDS.get(detect_district(text), PIURA_COORDS["Piura"])
     return {
         "title": title,

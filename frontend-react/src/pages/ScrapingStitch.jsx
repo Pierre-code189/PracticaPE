@@ -274,6 +274,18 @@ export default function ScrapingStitch() {
                   <p className="font-body-s text-body-s text-ink-secondary-light">
                     {[o.empresa, o.distrito, o.fecha].filter(Boolean).join(' · ')}
                   </p>
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-body-s text-body-s">
+                    <span className="flex items-center gap-1 text-ink">
+                      <span className="material-symbols-outlined text-base text-primary">work</span>
+                      {o.modalidad || '—'}
+                    </span>
+                    <span className="flex items-center gap-1">
+                      <span className="material-symbols-outlined text-base text-primary">payments</span>
+                      {o.salary
+                        ? <span className="font-bold text-ink">{o.salary}</span>
+                        : <span className="text-ink-secondary-light">sueldo no publicado</span>}
+                    </span>
+                  </div>
                   <div className="flex items-center gap-2 min-w-0">
                     <span className="material-symbols-outlined text-primary text-base shrink-0">link</span>
                     <a
