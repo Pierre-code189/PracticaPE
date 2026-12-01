@@ -285,6 +285,12 @@ export default function ScrapingStitch() {
                         ? <span className="font-bold text-ink">{o.salary}</span>
                         : <span className="text-ink-secondary-light">sueldo no publicado</span>}
                     </span>
+                    {!o.nueva && (
+                      <span className="flex items-center gap-1 text-ink-secondary-light">
+                        <span className="material-symbols-outlined text-base">history</span>
+                        repetida
+                      </span>
+                    )}
                   </div>
                   <div className="flex items-center gap-2 min-w-0">
                     <span className="material-symbols-outlined text-primary text-base shrink-0">link</span>

@@ -138,39 +138,41 @@ def _correr(job_id):
 
     if summary and summary.get("urls") is not None:
         # Toda la corrida: nuevas (insertadas) y repetidas (ya en la base).
-        by_url = {f["source_url"]: f for f in _nuevas_ofertas(job["before"])}
-        filas = []
-        for url, titulo, estado in summary["urls"]:
-            if url in by_url:
-                fila = by_url.pop(url)
-                fila["nueva"] = True
-            else:
-                fila = _fila_publicada(url, titulo)
-            fila.setdefault("nueva", False)
-            filas.append(fila)
-        job["results"] = filas
+        nuevas_urls = {f["source_url"] for f in _nuevas_ofertas(job["before"])}
+        job["results"] = [
+            _fila_corrida(url, titulo, nueva=url in nuevas_urls)
+            for url, titulo, _estado in summary["urls"]
+        ]
     else:
         job["results"] = _nuevas_ofertas(job["before"])
     job["done"] = True
     job["ended"] = time.time()
 
 
-def _fila_publicada(url, titulo=""):
-    """Fila mínima para una URL repetida (con o sin título del resumen)."""
-    dominio = "—" if not url else urlparse(url).netloc.removeprefix("www.") or "—"
-    return {
-        "id": None,
-        "titulo": titulo or "(sin título)",
-        "empresa": "Anuncio externo",
-        "distrito": "",
-        "modalidad": "",
-        "salary": "",
-        "estado": "repetida",
-        "fuente": dominio,
-        "source_url": url,
-        "fecha": "",
-        "nueva": False,
-    }
+def _fila_corrida(url, titulo, nueva):
+    """Fila de un aviso hallado en la corrida: datos reales de la BD si existe."""
+    db = SessionLocal()
+    try:
+        row = db.query(Job).filter(Job.source_url == url).first()
+    finally:
+        db.close()
+    if row:
+        fila = _fila(row)
+    else:
+        fila = {
+            "id": None,
+            "titulo": titulo or "(sin título)",
+            "empresa": "Anuncio externo",
+            "distrito": "",
+            "modalidad": "",
+            "salary": "",
+            "estado": "pending",
+            "fuente": "—" if not url else urlparse(url).netloc.removeprefix("www.") or "—",
+            "source_url": url,
+            "fecha": "",
+        }
+    fila["nueva"] = nueva
+    return fila
 
 
 def _snapshot(job):
