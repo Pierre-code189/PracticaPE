@@ -66,6 +66,9 @@ class Settings(BaseSettings):
     allowed_upload_types: str = "image/jpeg,image/png,image/webp"
     upload_dir: str = os.getenv("PRACTICAPE_UPLOAD_DIR", os.path.join(DATA_DIR, "uploads"))
 
+    # Panel de scraping: token que autoriza POST /scraping/run desde la web.
+    scraper_token: str = os.getenv("SCRAPER_TOKEN", "")
+
     piura_districts: list = [
         "Piura", "Castilla", "Veintisseis de Octubre", "Cura Mori", "El Tallan",
         "Chulucanas", "Morropon", "Huarmaca", "La Arena", "La Union", "Catacaos",
