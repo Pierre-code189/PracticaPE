@@ -9,6 +9,7 @@ POST /scraping/run      → lanza un trabajo (protegido por SCRAPER_TOKEN).
 GET  /scraping/jobs/:id → estado, logs y resultados del trabajo.
 GET  /scraping/status   → resumen del último trabajo (para pintar la página).
 """
+import json
 import os
 import secrets
 import subprocess
@@ -64,6 +65,7 @@ def _fila(job):
         "fuente": dominio,
         "source_url": url,
         "fecha": job.created_at.strftime("%d/%m %H:%M") if job.created_at else "",
+        "nueva": True,
     }
 
 
@@ -86,6 +88,7 @@ def _correr(job_id):
     job = _jobs.get(job_id)
     if not job:
         return
+    summary = None
     try:
         if job["dry_run"]:
             primeros = "ℹ dry_run: ejecutando subproceso simulado para pruebas"
@@ -115,6 +118,12 @@ def _correr(job_id):
                 close_fds=True,
             )
             for line in proc.stdout:  # type: ignore[union-attr]
+                # El collector imprime un resumen JSON para el panel.
+                if line.startswith("Collector panel: "):
+                    try:
+                        summary = json.loads(line[len("Collector panel: "):])
+                    except json.JSONDecodeError:
+                        pass
                 _linea(job, line)
             proc.wait()
             if proc.returncode != 0:
@@ -126,9 +135,40 @@ def _correr(job_id):
         job["ok"] = False
         _linea(job, f"✗ {exc}")
 
-    job["results"] = _nuevas_ofertas(job["before"])
+    if summary and summary.get("urls") is not None:
+        # Toda la corrida: nuevas (insertadas) y repetidas (ya en la base).
+        by_url = {f["source_url"]: f for f in _nuevas_ofertas(job["before"])}
+        filas = []
+        for url, titulo, estado in summary["urls"]:
+            if url in by_url:
+                fila = by_url.pop(url)
+                fila["nueva"] = True
+            else:
+                fila = _fila_publicada(url, titulo)
+            fila.setdefault("nueva", False)
+            filas.append(fila)
+        job["results"] = filas
+    else:
+        job["results"] = _nuevas_ofertas(job["before"])
     job["done"] = True
     job["ended"] = time.time()
+
+
+def _fila_publicada(url, titulo=""):
+    """Fila mínima para una URL repetida (con o sin título del resumen)."""
+    dominio = "—" if not url else urlparse(url).netloc.removeprefix("www.") or "—"
+    return {
+        "id": None,
+        "titulo": titulo or "(sin título)",
+        "empresa": "Anuncio externo",
+        "distrito": "",
+        "modalidad": "",
+        "estado": "repetida",
+        "fuente": dominio,
+        "source_url": url,
+        "fecha": "",
+        "nueva": False,
+    }
 
 
 def _snapshot(job):

@@ -22,12 +22,15 @@ function Chip({ icon, label, texto }) {
 }
 
 function ChipEstado({ estado }) {
-  const cls = estado === 'published'
-    ? 'bg-primary-container text-on-primary-container'
-    : 'bg-accent-container-light text-on-accent-container';
+  const map = {
+    published: ['bg-primary-container text-on-primary-container', 'publicada'],
+    pending: ['bg-accent-container-light text-on-accent-container', 'pendiente'],
+    repetida: ['bg-surface-container text-ink-secondary-light', 'repetida (dedupe)'],
+  };
+  const [cls, txt] = map[estado] || map.published;
   return (
     <span className={`px-2.5 py-0.5 rounded-full font-body-s text-body-s font-bold shrink-0 ${cls}`}>
-      {estado === 'published' ? 'publicada' : 'pendiente'}
+      {txt}
     </span>
   );
 }
@@ -120,6 +123,8 @@ export default function ScrapingStitch() {
 
   const resultados = job?.results || [];
   const publicadas = resultados.filter((x) => x.estado === 'published').length;
+  const nuevas = resultados.filter((x) => x.nueva).length;
+  const repetidas = resultados.length - nuevas;
 
   return (
     <div className="stitch-root" style={{ background: '#FAF9F4', minHeight: '100vh' }}>
@@ -216,15 +221,16 @@ export default function ScrapingStitch() {
           </pre>
         </section>
 
-        {job?.done && resultados.length === 0 && (
+        {job?.done && job?.ok && resultados.length === 0 && (
           <section className="rounded-3xl bg-surface border border-black/10 p-5 sm:p-6 flex flex-col gap-2">
             <div className="flex items-center gap-2">
               <span className="material-symbols-outlined text-primary text-xl">fact_check</span>
-              <h2 className="font-headline-m text-title-m font-bold text-ink">Sin ofertas nuevas en esta corrida</h2>
+              <h2 className="font-headline-m text-title-m font-bold text-ink">Sin resultados en esta corrida</h2>
             </div>
             <p className="font-body-m text-body-m text-ink-secondary-light">
-              El recolector encontró avisos, pero todos ya estaban en la base: el dedupe por URL
-              canónica los descartó. Prueba con otra búsqueda (por ejemplo "medio tiempo piura").
+              El recolector terminó bien pero las fuentes no devolvieron avisos para esa búsqueda.
+              Prueba con otra: "practicante piura", "medio tiempo piura", "atención al cliente
+              piura"…
             </p>
           </section>
         )}
@@ -240,11 +246,18 @@ export default function ScrapingStitch() {
               </div>
               <div className="flex items-center gap-2 font-body-s text-body-s font-bold">
                 <span className="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container">
-                  {publicadas} publicadas
+                  {nuevas} nuevas
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-accent-container-light text-on-accent-container">
-                  {resultados.length - publicadas} pendientes
-                </span>
+                {repetidas > 0 && (
+                  <span className="px-2.5 py-0.5 rounded-full bg-surface-container text-ink-secondary-light">
+                    {repetidas} repetidas
+                  </span>
+                )}
+                {publicadas > 0 && (
+                  <span className="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container">
+                    {publicadas} publicadas
+                  </span>
+                )}
               </div>
             </div>
 

@@ -8,6 +8,7 @@ Fuentes: Computrabajo Perú, practicas.pe (región Piura), DuckDuckGo HTML
 `source='web'`, `status='pending'`: la moderación la hace una persona desde la cola.
 """
 import fcntl
+import json
 import os
 import sys
 import time
@@ -83,13 +84,18 @@ def _run(queries, limit: int) -> int:
     init_db()
     db = SessionLocal()
     created = total = 0
+    urls = []  # (url, titulo, estado) de toda la corrida: nuevas y repetidas
     try:
         for q in queries:
             drafts = collect(q, limit)
             total += len(drafts)
             for d in drafts:
                 url = web_collector.canonical_url(d.get("source_url") or "")[:500]
-                if not url or db.query(Job).filter(Job.source_url == url).first():
+                if not url:
+                    continue
+                existente = db.query(Job).filter(Job.source_url == url).first()
+                if existente:
+                    urls.append((url, (d.get("title") or "")[:100], "repetida"))
                     continue
                 titulo = (d.get("title") or "").strip().lower()
                 if titulo and db.query(Job).filter(Job.title.ilike(titulo)).first():
@@ -122,6 +128,11 @@ def _run(queries, limit: int) -> int:
     finally:
         db.close()
     print("Collector: found=%d en_revision=%d" % (total, created))
+    # Resumen legible por el panel (/scraping): toda la corrida, nuevas y repetidas.
+    print("Collector panel: " + json.dumps(
+        {"found": total, "nuevas": created, "urls": urls},
+        ensure_ascii=False,
+    ))
     return 0
 
 
