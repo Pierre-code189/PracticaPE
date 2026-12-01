@@ -250,6 +250,31 @@ Con respaldo previo siempre antes de cambios destructivos (borrar ofertas, migra
 
 ---
 
+## 9. Panel de scraping en la web (`/scraping`)
+
+Página exclusiva para demostrar el scraping sin abrir la consola:
+
+- **URL:** `https://practicape.apioai.online/scraping` (en la demo Docker: `http://localhost:8080/scraping`).
+- **Botón "Ejecutar scraping"**: lanza el recolector real (`scripts/run_collector.py`) como
+  subproceso del backend, con la búsqueda y el límite que se escriban.
+- **Logs en vivo**: terminal oscura con cada línea del proceso, sondeada cada 600 ms
+  (`GET /scraping/jobs/:id`). Al terminar muestra "Terminó en Xs".
+- **Resultados en cuadros**: una tarjeta por oferta nueva con título, empresa, distrito, fecha,
+  chip de estado (`publicada`/`pendiente`) y enlace al **anuncio original** (dominio sin `www.`).
+- **Enlace retomable**: `/scraping?job=<id>` vuelve a mostrar un trabajo anterior.
+- Si el dedupe descarta todo aparece "Sin ofertas nuevas en esta corrida".
+
+**Token:** el botón pide `SCRAPER_TOKEN` la primera vez y lo guarda en `localStorage`.
+En producción el valor está en `/etc/systemd/system/practicape.service`
+(`Environment=SCRAPER_TOKEN=…`, ver con `systemctl cat practicape`) y en una copia con permiso 600
+en `/root/proyectos/practicape/data/.scraper-token`. En la demo Docker se define en el compose.
+
+Backend: `backend/app/routers/scraping.py`. Endpoints: `POST /scraping/run`,
+`GET /scraping/jobs/:id`, `GET /scraping/status`. 5 tests nuevos; 120 en total.
+Commit `ba6fc9c`. Las ofertas entran como `pendiente`: la moderación sigue siendo manual por API.
+
+---
+
 ## Cómo se hizo la migración
 
 El convertidor `scripts/convertir_stitch.py` traduce cada HTML de `.stitch/designs/` a un componente
