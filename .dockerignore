@@ -18,6 +18,7 @@ backend/data
 *.db
 *.db-shm
 *.db-wal
+!practicape-demo.db
 .secret
 .env
 *.log

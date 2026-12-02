@@ -21,8 +21,7 @@ frontend-dist/
 *.db
 *.db-shm
 *.db-wal
-!demo/
-!demo/practicape-demo.db
+!practicape-demo.db
 *.secret
 
 # Uploads y logs

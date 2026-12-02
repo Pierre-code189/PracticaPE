@@ -277,7 +277,7 @@ Commit `ba6fc9c`. Las ofertas entran como `pendiente`: la moderación sigue sien
 
 ## 10. Base de datos incluida
 
-El repositorio trae `demo/practicape-demo.db`, una copia de la base real con **99 ofertas**
+El repositorio trae `practicape-demo.db`, una copia de la base real con **99 ofertas**
 (83 publicadas), 2 empresas y los usuarios con sus roles, para que el proyecto arranque con
 datos sin tener que ejecutar el recolector delante del profesor.
 

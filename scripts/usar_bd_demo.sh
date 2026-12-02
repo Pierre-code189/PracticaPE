@@ -5,7 +5,7 @@
 set -euo pipefail
 
 RAIZ="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-ORIGEN="$RAIZ/demo/practicape-demo.db"
+ORIGEN="$RAIZ/practicape-demo.db"
 DESTINO="${PRACTICAPE_DB_FILE:-$RAIZ/data/practicape.db}"
 
 if [ ! -f "$ORIGEN" ]; then

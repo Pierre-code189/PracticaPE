@@ -6,9 +6,9 @@ set -euo pipefail
 cd /app/backend
 
 # BD de demostración con las 83 ofertas publicadas (sin credenciales ni datos personales).
-if [ "${DEMO_DB:-0}" = "1" ] && [ ! -f /app/data/practicape.db ] && [ -f /app/demo/practicape-demo.db ]; then
+if [ "${DEMO_DB:-0}" = "1" ] && [ ! -f /app/data/practicape.db ] && [ -f /app/practicape-demo.db ]; then
   echo "[entrypoint] cargando BD de demostración"
-  cp /app/demo/practicape-demo.db /app/data/practicape.db
+  cp /app/practicape-demo.db /app/data/practicape.db
 fi
 
 if [ "${SEED_ON_START:-0}" = "1" ]; then

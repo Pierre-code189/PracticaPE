@@ -40,7 +40,7 @@ COPY --from=builder /opt/venv /opt/venv
 COPY backend ./backend
 COPY --from=web /build/frontend-dist ./frontend-dist
 COPY scripts ./scripts
-COPY demo ./demo
+COPY practicape-demo.db ./
 
 RUN mkdir -p /app/data/uploads \
  && chmod +x /app/scripts/entrypoint.sh \

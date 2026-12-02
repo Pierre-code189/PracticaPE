@@ -31,7 +31,7 @@ Plataforma peruana de prácticas preprofesionales y primer empleo en Piura.
 
 ## Base de datos incluida
 
-El repo trae una copia de la base real en `demo/practicape-demo.db` (225 KB): **99 ofertas**
+El repo trae una copia de la base real en `practicape-demo.db` (225 KB): **99 ofertas**
 (83 publicadas, 15 pendientes, 1 rechazada), 2 empresas y los 19 usuarios con sus roles. Sirve
 para que el proyecto arranque con datos sin ejecutar el recolector.
 
