@@ -275,6 +275,21 @@ Commit `ba6fc9c`. Las ofertas entran como `pendiente`: la moderación sigue sien
 
 ---
 
+## 10. Base de datos incluida
+
+El repositorio trae `demo/practicape-demo.db`, una copia de la base real con **99 ofertas**
+(83 publicadas), 2 empresas y los usuarios con sus roles, para que el proyecto arranque con
+datos sin tener que ejecutar el recolector delante del profesor.
+
+Antes de subirla se eliminaron credenciales y datos personales: contraseñas, códigos OTP,
+leads, postulaciones, correos y teléfonos de empresas y perfiles de candidatos. Los usuarios
+existen solo para mantener las relaciones de la base; no sirven para iniciar sesión.
+
+- **Docker:** `docker compose up -d --build` carga la BD automáticamente en el volumen la
+  primera vez. Si el volumen ya tiene datos, no la toca.
+- **Local o VPS:** `bash scripts/usar_bd_demo.sh` respalda la BD actual y copia la de demo.
+- **Comprobar:** `curl -s localhost:8080/jobs | python3 -c "import sys,json; print(json.load(sys.stdin)['total'], 'ofertas')"`.
+
 ## Cómo se hizo la migración
 
 El convertidor `scripts/convertir_stitch.py` traduce cada HTML de `.stitch/designs/` a un componente

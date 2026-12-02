@@ -29,6 +29,22 @@ Plataforma peruana de prácticas preprofesionales y primer empleo en Piura.
 - Proyecto Stitch `16989794354844657044`, design system `assets/145e3a73db4a45a1906045fca09873b9`.
 - Diseño: `.stitch/DESIGN.md` (la sección 6 es el bloque que va en cada prompt de Stitch).
 
+## Base de datos incluida
+
+El repo trae una copia de la base real en `demo/practicape-demo.db` (225 KB): **99 ofertas**
+(83 publicadas, 15 pendientes, 1 rechazada), 2 empresas y los 19 usuarios con sus roles. Sirve
+para que el proyecto arranque con datos sin ejecutar el recolector.
+
+Antes de publicarla se quitaron las credenciales y los datos personales: contraseñas, OTP,
+leads, postulaciones, correos/teléfonos de empresas y perfiles. No se puede iniciar sesión con
+esos usuarios; para crear un administrador usa `backend/scripts/create_admin.py`.
+
+Cómo usarla:
+
+- **Docker:** `docker compose up -d --build` la carga sola en el volumen la primera vez
+  (`DEMO_DB=1`). Si el volumen ya existe, no la sobrescribe.
+- **Local/VPS:** `bash scripts/usar_bd_demo.sh` respalda la BD actual y copia la de demo.
+
 ## Verificación por Capas
 1. **Contrato** de pantallas (RF/RNF) contra los endpoints — `docs/CONTRATO.md`.
 2. **API**: pytest + suite de seguridad + E2E de requisitos.

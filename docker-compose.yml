@@ -26,6 +26,8 @@ services:
       SMTP_FROM: "${SMTP_FROM:-no-reply@practicape.pe}"
       SMTP_TLS: "${SMTP_TLS:-1}"
       SEED_ON_START: "${SEED_ON_START:-0}"
+      # Carga demo/practicape-demo.db en el volumen la primera vez (83 ofertas).
+      DEMO_DB: "${DEMO_DB:-1}"
     volumes:
       - practicape_data:/app/data
     healthcheck:

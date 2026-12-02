@@ -5,6 +5,12 @@ set -euo pipefail
 
 cd /app/backend
 
+# BD de demostración con las 83 ofertas publicadas (sin credenciales ni datos personales).
+if [ "${DEMO_DB:-0}" = "1" ] && [ ! -f /app/data/practicape.db ] && [ -f /app/demo/practicape-demo.db ]; then
+  echo "[entrypoint] cargando BD de demostración"
+  cp /app/demo/practicape-demo.db /app/data/practicape.db
+fi
+
 if [ "${SEED_ON_START:-0}" = "1" ]; then
   echo "[entrypoint] seed inicial"
   python scripts/seed.py --publish >/dev/null 2>&1 || echo "[entrypoint] el seed falló; se continúa"

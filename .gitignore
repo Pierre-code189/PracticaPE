@@ -24,3 +24,7 @@ frontend-dist/
 # Uploads y logs
 data/uploads/
 *.log
+
+# Base de datos de demostración (sí se versiona; sin credenciales ni datos personales)
+!demo/
+!demo/practicape-demo.db
