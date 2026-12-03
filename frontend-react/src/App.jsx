@@ -12,6 +12,7 @@ import MapaStitch from './pages/MapaStitch';
 import EmpresasStitch from './pages/EmpresasStitch';
 import GuiasStitch from './pages/GuiasStitch';
 import ScrapingStitch from './pages/ScrapingStitch';
+import DataBaseStitch from './pages/DataBaseStitch';
 import ContactoStitch from './pages/ContactoStitch';
 import LibroStitch from './pages/LibroStitch';
 import TerminosStitch from './pages/TerminosStitch';
@@ -44,6 +45,7 @@ function Contenido() {
         <Route path="/empresas"     element={<EmpresasStitch />} />
         <Route path="/guias"        element={<GuiasStitch />} />
         <Route path="/scraping"     element={<ScrapingStitch />} />
+        <Route path="/basedatos"    element={<DataBaseStitch />} />
         <Route path="/contacto"     element={<ContactoStitch />} />
 
         <Route path="/reclamaciones" element={<LibroStitch />} />

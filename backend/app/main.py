@@ -18,7 +18,7 @@ from pathlib import Path
 
 from .core.config import BASE_DIR, settings
 from .core.database import init_db
-from .routers import admin, auth, business, companies, jobs, me, profile, public, scraping
+from .routers import admin, auth, business, companies, db_admin, jobs, me, profile, public, scraping
 
 
 @asynccontextmanager
@@ -76,6 +76,7 @@ app.include_router(me.router)
 app.include_router(admin.router)
 app.include_router(public.router)
 app.include_router(scraping.router)
+app.include_router(db_admin.router)
 
 
 FRONTEND = Path(settings.frontend_dir).resolve()
