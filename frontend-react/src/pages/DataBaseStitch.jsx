@@ -12,9 +12,9 @@ const EJEMPLOS = [
   { titulo: 'Publicadas por distrito', sql: "SELECT district, COUNT(*) AS n FROM jobs WHERE status = 'published' GROUP BY district ORDER BY n DESC" },
   { titulo: 'Últimos 7 días', sql: "SELECT id, title, created_at FROM jobs WHERE created_at >= datetime('now', 'localtime', '-7 days') ORDER BY created_at DESC LIMIT 50" },
   { titulo: 'Candidatos con perfil', sql: "SELECT name, city, skills FROM users WHERE role = 'candidate' AND skills <> '' LIMIT 50" },
-  { titulo: 'Postulaciones por empleo', sql: "SELECT j.title, COUNT(a.id) AS postulaciones FROM jobs j LEFT JOIN applications a ON a.job_id = j.id GROUP BY j.id ORDER BY postulaciones DESC LIMIT 20" },
-  { titulo: 'Notificaciones sin leer', sql: "SELECT title, created_at FROM notifications WHERE is_read = 0 ORDER BY created_at DESC LIMIT 30" },
-  { titulo: 'Empresas verificadas', sql: "SELECT name, sector, is_verified FROM companies WHERE is_verified = 1 LIMIT 30" },
+  { titulo: 'Ofertas por estado', sql: "SELECT status, COUNT(*) AS n FROM jobs GROUP BY status ORDER BY n DESC" },
+  { titulo: 'Perfiles con experiencia', sql: "SELECT pi.title, pi.org, cp.headline FROM profile_items pi JOIN candidate_profiles cp ON cp.id = pi.profile_id ORDER BY pi.start DESC LIMIT 20" },
+  { titulo: 'Empresas del directorio', sql: "SELECT name, sector, is_verified FROM companies ORDER BY name LIMIT 30" },
 ];
 
 const POSICIONES = {
@@ -29,7 +29,6 @@ const POSICIONES = {
   saved_jobs: { x: 880, y: 340 },
   notifications: { x: 180, y: 950 },
   leads: { x: 520, y: 950 },
-  events: { x: 830, y: 950 },
 };
 
 const ANCHO = 215;
@@ -134,6 +133,13 @@ function TablaDiagrama({ nombre, columnas, relaciones, onAbrir }) {
 }
 
 function Diagrama({ schema, onAbrir }) {
+  const visibles = new Set(schema.tables.map((t) => t.name));
+  const relaciones = schema.relationships.filter(
+    (r) => visibles.has(r.from.split('.')[0]) && visibles.has(r.to.split('.')[0])
+  );
+  const enlaces = ENLACES.filter(
+    ([de, a]) => visibles.has(de.split('.')[0]) && visibles.has(a.split('.')[0])
+  );
   return (
     <div className="overflow-auto rounded-3xl bg-surface border border-black/10 p-3 sm:p-5">
       <svg viewBox="0 0 1120 1240" className="w-full min-w-[760px] h-auto">
@@ -142,7 +148,7 @@ function Diagrama({ schema, onAbrir }) {
             <path d="M0,0 L10,5 L0,10 z" className="fill-primary/60" />
           </marker>
         </defs>
-        {ENLACES.map(([de, a, [x1, y1, x2, y2]]) => (
+        {enlaces.map(([de, a, [x1, y1, x2, y2]]) => (
           <line
             key={`${de}-${a}`}
             x1={x1}
@@ -161,7 +167,7 @@ function Diagrama({ schema, onAbrir }) {
             key={t.name}
             nombre={t.name}
             columnas={t.columns}
-            relaciones={schema.relationships}
+            relaciones={relaciones}
             onAbrir={onAbrir}
           />
         ))}
@@ -459,7 +465,9 @@ export default function DataBaseStitch() {
     try {
       const r = await fetch('/db/schema');
       if (!r.ok) throw new Error('No se pudo leer el esquema');
-      setSchema(await r.json());
+      const datos = await r.json();
+      datos.tables = datos.tables.filter((t) => (t.rows ?? 0) > 0);
+      setSchema(datos);
       setErrorSchema('');
     } catch (e) {
       setErrorSchema(e.message);
@@ -508,7 +516,7 @@ export default function DataBaseStitch() {
             <p className="font-body-s text-body-s font-semibold uppercase tracking-widest text-primary">PrácticaPE · datos</p>
             <h1 className="font-headline-l text-title-l font-bold text-ink">Base de datos</h1>
             <p className="mt-1 max-w-2xl font-body-m text-body-m text-ink-secondary-light">
-              Las tablas, sus relaciones y las consultas que se pueden hacer sobre la base real de
+              Las tablas con datos, sus relaciones y las consultas que se pueden hacer sobre la base real de
               la plataforma. En solo lectura.
             </p>
           </div>
@@ -520,7 +528,7 @@ export default function DataBaseStitch() {
         <div className="mt-5 grid gap-2 sm:grid-cols-3">
           {[
             { icon: 'lock', t: 'Solo lectura', d: 'No se puede insertar, borrar ni modificar nada.' },
-            { icon: 'schema', t: `${totalTablas} tablas`, d: 'Usuarios, empleos, empresas, postulaciones y eventos.' },
+            { icon: 'schema', t: `${totalTablas} tablas con datos`, d: 'Usuarios, empresas, perfiles y ofertas.' },
             { icon: 'query_stats', t: 'Consultas propias', d: 'Escribe SQL SELECT y lo ejecuta en la base real.' },
           ].map((c) => (
             <div key={c.t} className="flex items-start gap-2.5 rounded-2xl bg-surface border border-black/10 px-4 py-3">
