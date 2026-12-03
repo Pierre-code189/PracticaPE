@@ -11,11 +11,13 @@ const TABLAS = [
 const EJEMPLOS = [
   { titulo: 'Publicadas por distrito', sql: "SELECT district, COUNT(*) AS n FROM jobs WHERE status = 'published' GROUP BY district ORDER BY n DESC" },
   { titulo: 'Últimos 7 días', sql: "SELECT id, title, created_at FROM jobs WHERE created_at >= datetime('now', 'localtime', '-7 days') ORDER BY created_at DESC LIMIT 50" },
-  { titulo: 'Candidatos con perfil', sql: "SELECT name, city, skills FROM users WHERE role = 'candidate' AND skills <> '' LIMIT 50" },
   { titulo: 'Ofertas por estado', sql: "SELECT status, COUNT(*) AS n FROM jobs GROUP BY status ORDER BY n DESC" },
-  { titulo: 'Perfiles con experiencia', sql: "SELECT pi.title, pi.org, cp.headline FROM profile_items pi JOIN candidate_profiles cp ON cp.id = pi.profile_id ORDER BY pi.start DESC LIMIT 20" },
-  { titulo: 'Empresas del directorio', sql: "SELECT name, sector, is_verified FROM companies ORDER BY name LIMIT 30" },
+  { titulo: 'Ofertas con descripción', sql: "SELECT id, title, district, status FROM jobs WHERE description IS NOT NULL AND description <> '' ORDER BY created_at DESC LIMIT 30" },
+  { titulo: 'Ofertas por fuente', sql: "SELECT source, COUNT(*) AS n FROM jobs GROUP BY source ORDER BY n DESC" },
+  { titulo: 'Ofertas pendientes', sql: "SELECT id, title, district, source FROM jobs WHERE status = 'pending' ORDER BY created_at DESC LIMIT 50" },
 ];
+
+const TABLAS_FUERA = /(users|otps|companies|candidate_profiles|profile_items|photos|applications|saved_jobs|notifications|leads)/i;
 
 const POSICIONES = {
   users: { x: 180, y: 60 },
@@ -339,7 +341,7 @@ function TablasTab({ schema, tabla, setTabla, datos, setDatos, limit, setLimit, 
           </div>
         )}
         <p className="mt-2 font-body-s text-[11px] text-ink-secondary-light">
-          Las columnas sensibles (contraseñas, emails cifrados) se muestran ocultas por seguridad.
+          Solo la tabla jobs: ofertas de trabajo. Las tablas de cuentas quedan fuera de esta vista.
         </p>
       </div>
     </div>
@@ -376,7 +378,7 @@ function ConsultasTab({ ejecutar, resultado, error, setSql, sql, corriendo }) {
             <li>· Sin escritura ni borrado</li>
             <li>· Máximo 200 filas</li>
             <li>· Timeout de 4 segundos</li>
-            <li>· Columnas sensibles ocultas</li>
+            <li>· Solo la tabla jobs</li>
           </ul>
         </div>
       </div>
@@ -388,7 +390,7 @@ function ConsultasTab({ ejecutar, resultado, error, setSql, sql, corriendo }) {
           onChange={(e) => setSql(e.target.value)}
           spellCheck={false}
           rows={6}
-          placeholder="SELECT nombre, created_at FROM users ORDER BY id DESC LIMIT 10;"
+          placeholder="SELECT title, district, status FROM jobs ORDER BY created_at DESC LIMIT 10;"
           className="mt-2 w-full rounded-2xl border border-black/10 bg-surface p-3 font-mono text-[12.5px] leading-relaxed text-ink outline-none focus:border-primary"
         />
         <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -466,7 +468,7 @@ export default function DataBaseStitch() {
       const r = await fetch('/db/schema');
       if (!r.ok) throw new Error('No se pudo leer el esquema');
       const datos = await r.json();
-      datos.tables = datos.tables.filter((t) => (t.rows ?? 0) > 0);
+      datos.tables = datos.tables.filter((t) => t.name === 'jobs' && (t.rows ?? 0) > 0);
       setSchema(datos);
       setErrorSchema('');
     } catch (e) {
@@ -481,6 +483,12 @@ export default function DataBaseStitch() {
   const ejecutar = useCallback(async () => {
     setCorriendo(true);
     setErrorQ('');
+    if (TABLAS_FUERA.test(sql)) {
+      setErrorQ('Solo puedes consultar la tabla jobs: ofertas de trabajo.');
+      setResultado(null);
+      setCorriendo(false);
+      return;
+    }
     try {
       const r = await fetch('/db/query', {
         method: 'POST',
@@ -516,7 +524,7 @@ export default function DataBaseStitch() {
             <p className="font-body-s text-body-s font-semibold uppercase tracking-widest text-primary">PrácticaPE · datos</p>
             <h1 className="font-headline-l text-title-l font-bold text-ink">Base de datos</h1>
             <p className="mt-1 max-w-2xl font-body-m text-body-m text-ink-secondary-light">
-              Las tablas con datos, sus relaciones y las consultas que se pueden hacer sobre la base real de
+              La tabla de ofertas, sus columnas y las consultas que se pueden hacer sobre la base real de
               la plataforma. En solo lectura.
             </p>
           </div>
@@ -528,7 +536,7 @@ export default function DataBaseStitch() {
         <div className="mt-5 grid gap-2 sm:grid-cols-3">
           {[
             { icon: 'lock', t: 'Solo lectura', d: 'No se puede insertar, borrar ni modificar nada.' },
-            { icon: 'schema', t: `${totalTablas} tablas con datos`, d: 'Usuarios, empresas, perfiles y ofertas.' },
+            { icon: 'schema', t: `${totalTablas} ${totalTablas === 1 ? 'tabla' : 'tablas'} con datos`, d: 'Ofertas de trabajo: columnas, filas y consultas.' },
             { icon: 'query_stats', t: 'Consultas propias', d: 'Escribe SQL SELECT y lo ejecuta en la base real.' },
           ].map((c) => (
             <div key={c.t} className="flex items-start gap-2.5 rounded-2xl bg-surface border border-black/10 px-4 py-3">
@@ -571,12 +579,12 @@ export default function DataBaseStitch() {
           {schema && tab === 'flujos' && (
             <div className="grid gap-4 lg:grid-cols-2">
               <Flujo
-                titulo="Crear una cuenta"
-                icono="person_add"
+                titulo="Explorar ofertas"
+                icono="search"
                 pasos={[
-                  { titulo: 'El usuario se registra', texto: 'Se guarda el correo en forma de alias y el hash de la contraseña.', tablas: ['users'] },
-                  { titulo: 'Verificación por código', texto: 'Se genera un OTP, se guarda su hash y caduca.', tablas: ['otps', 'users'] },
-                  { titulo: 'Perfil de candidato', texto: 'Al verificar se crea su perfil; la empresa, su ficha de empresa.', tablas: ['candidate_profiles', 'companies', 'users'] },
+                  { titulo: 'Busca y filtra', texto: 'Usa el catálogo, el mapa o la base de datos para encontrar ofertas por cargo, empresa o distrito.', tablas: ['jobs'] },
+                  { titulo: 'Revisa el detalle', texto: 'Cada publicación muestra descripción, modalidad y ubicación.', tablas: ['jobs'] },
+                  { titulo: 'Explora el mapa', texto: 'Ubica las vacantes por distrito y decide con dónde empezar.', tablas: ['jobs'] },
                 ]}
               />
               <Flujo
@@ -585,17 +593,17 @@ export default function DataBaseStitch() {
                 pasos={[
                   { titulo: 'El empleo entra en cola', texto: 'Puede crearse a mano o por scraping: queda pendiente para moderar.', tablas: ['jobs'] },
                   { titulo: 'Moderación', texto: 'El administrador revisa y aprueba o rechaza el aviso.', tablas: ['jobs'] },
-                  { titulo: 'Vitalicio en el catálogo', texto: 'Publicado aparece en /ofertas, el mapa y el directorio.', tablas: ['jobs', 'companies'] },
+                  { titulo: 'Vitalicio en el catálogo', texto: 'Publicado aparece en /ofertas y el mapa.', tablas: ['jobs'] },
                 ]}
                 notas="La columna source distingue manual de web; source_url evita duplicados."
               />
               <Flujo
-                titulo="Postularse a un empleo"
-                icono="send"
+                titulo="Filtros y mapa"
+                icono="filter_alt"
                 pasos={[
-                  { titulo: 'El candidato aplica', texto: 'Se registra la postulación con estado applied; un candidato no puede postularse dos veces al mismo empleo.', tablas: ['applications', 'jobs', 'users'] },
-                  { titulo: 'El empleador revisa', texto: 'Cambia el estado a revisando, aceptada o rechazada.', tablas: ['applications'] },
-                  { titulo: 'Avance y guardados', texto: 'Puede notificarse y guardar la oferta para volver a ella.', tablas: ['notifications', 'saved_jobs'] },
+                  { titulo: 'Filtra la lista', texto: 'Combina estado, modalidad, distrito o rango de salario para reducir las opciones.', tablas: ['jobs'] },
+                  { titulo: 'Ubica las vacantes', texto: 'El mapa muestra las ofertas publicadas por su dirección o distrito.', tablas: ['jobs'] },
+                  { titulo: 'Abre la publicación', texto: 'Toca un pin para ver los detalles y volver al catálogo.', tablas: ['jobs'] },
                 ]}
               />
               <Flujo

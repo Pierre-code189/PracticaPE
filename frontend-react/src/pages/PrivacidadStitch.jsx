@@ -479,7 +479,7 @@ export default function PrivacidadStitch(){
             Para Empleadores
           </h4>
           <ul className="space-y-2.5 text-xs text-[#9DB3AA]">
-            <li><span className="hover:text-[#4FC3A7] transition-colors">Publicar Oportunidades</span></li>
+            
             <li><a href="/empresas" className="hover:text-[#4FC3A7] transition-colors">Directorio Institucional</a></li>
             <li><span className="hover:text-[#4FC3A7] transition-colors">Convenios con Universidades</span></li>
             <li><span className="hover:text-[#4FC3A7] transition-colors">Marco de Prácticas en el Perú</span></li>

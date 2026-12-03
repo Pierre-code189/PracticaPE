@@ -547,10 +547,7 @@ export default function HomeStitch(){
             </p>
 </div>
 <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 items-stretch lg:items-end justify-center">
-<span className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-accent-light hover:bg-accent-dark text-ink-light font-headline-s text-headline-s font-bold shadow-[0_4px_16px_rgba(232,161,58,0.35)] transition-all hover:scale-105 active:scale-95 text-center">
-<span>Publicar tu oferta gratis</span>
-<span className="material-symbols-outlined text-[18px]">add_circle</span>
-</span>
+
 <span className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-body-m text-body-m font-semibold transition-colors text-center">
 <span>Cómo funciona para empresas</span>
 <span className="material-symbols-outlined text-[16px]">arrow_forward</span>

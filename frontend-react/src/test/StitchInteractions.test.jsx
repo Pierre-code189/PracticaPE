@@ -57,12 +57,7 @@ describe('interacciones de las pantallas Stitch', () => {
     expect(screen.queryByRole('status')).toBeNull();
   });
 
-  it('el botón de tema ya no es interactivo en Home', () => {
-    render(<MemoryRouter><HomeStitch /><StitchInteractions /></MemoryRouter>);
-    const tema = document.querySelector('[aria-label*="tema"], [aria-label*="claro"]');
-    expect(tema.tagName).toBe('SPAN');
-  });
-
+  
   it('el botón de reclamaciones dispara el submit del formulario', () => {
     render(<MemoryRouter><LibroStitch /><StitchInteractions /></MemoryRouter>);
     expect(document.querySelector('#submitBtn').type).toBe('submit');

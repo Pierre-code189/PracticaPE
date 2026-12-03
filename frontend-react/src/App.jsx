@@ -1,7 +1,6 @@
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { AuthProvider } from './context/AuthContext';
-import Header from './components/Header';
+import PublicHeader from './components/PublicHeader';
 import StitchInteractions from './components/StitchInteractions';
 
 // Pantallas migradas desde .stitch/designs/ — diseño oficial de Stitch en React.
@@ -24,8 +23,8 @@ import './index.css';
 
 const qc = new QueryClient({ defaultOptions: { queries: { retry: 1, staleTime: 30_000 } } });
 
-// Las pantallas Stitch traen su propia navegación; el Header de la app solo
-// se usa en las páginas legales y en el 404.
+// Las pantallas Stitch y los paneles (/scraping, /basedatos) traen su propia
+// navegación; el header público solo se usa en el 404.
 const RUTAS_STITCH = [
   '/', '/ofertas', '/mapa', '/empresas', '/guias', '/contacto',
   '/reclamaciones', '/terminos', '/privacidad',
@@ -34,9 +33,10 @@ const RUTAS_STITCH = [
 function Contenido() {
   const { pathname } = useLocation();
   const esStitch = RUTAS_STITCH.includes(pathname) || pathname.startsWith('/oferta/');
+  const tieneHeaderPropio = esStitch || pathname === '/scraping' || pathname === '/basedatos';
   return (
     <>
-      {!esStitch && <Header />}
+      {!tieneHeaderPropio && <PublicHeader />}
       <Routes>
         <Route path="/"             element={<HomeStitch />} />
         <Route path="/ofertas"      element={<OfertasStitch />} />
@@ -61,11 +61,9 @@ function Contenido() {
 export default function App() {
   return (
     <QueryClientProvider client={qc}>
-      <AuthProvider>
-        <BrowserRouter>
-          <Contenido />
-        </BrowserRouter>
-      </AuthProvider>
+      <BrowserRouter>
+        <Contenido />
+      </BrowserRouter>
     </QueryClientProvider>
   );
 }

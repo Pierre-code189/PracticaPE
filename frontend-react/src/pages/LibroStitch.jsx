@@ -534,7 +534,7 @@ export default function LibroStitch(){
             Para Empleadores
           </h4>
           <ul className="space-y-2.5 text-xs text-[#9DB3AA]">
-            <li><span className="hover:text-white transition-colors">Publicar Oportunidad</span></li>
+            
             <li><span className="hover:text-white transition-colors">Validación de Centros de Estudio</span></li>
             <li><span className="hover:text-white transition-colors">Convenios con Universidades</span></li>
             <li><span className="hover:text-white transition-colors">Mesa de Ayuda Regional</span></li>

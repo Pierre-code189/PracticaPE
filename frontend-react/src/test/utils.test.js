@@ -5,9 +5,6 @@ import {
   initials,
   salario,
   debounce,
-  saveSession,
-  currentUser,
-  clearSession,
   esc,
 } from '../api/utils.js';
 
@@ -172,35 +169,5 @@ describe('esc()', () => {
   it('devuelve string vacío con null/undefined', () => {
     expect(esc(null)).toBe('');
     expect(esc(undefined)).toBe('');
-  });
-});
-
-// ── session helpers ──────────────────────────────────────────────────────────
-describe('session helpers (saveSession / currentUser / clearSession)', () => {
-  beforeEach(() => {
-    localStorage.clear();
-  });
-
-  it('saveSession guarda token y user', () => {
-    saveSession('tok123', { id: 1, email: 'a@b.com' });
-    expect(localStorage.getItem('pp_token')).toBe('tok123');
-    expect(localStorage.getItem('pp_user')).toContain('a@b.com');
-  });
-
-  it('currentUser devuelve null cuando no hay sesión', () => {
-    expect(currentUser()).toBeNull();
-  });
-
-  it('currentUser devuelve el objeto guardado', () => {
-    saveSession('tok', { id: 42, role: 'candidate' });
-    expect(currentUser()).toEqual({ id: 42, role: 'candidate' });
-  });
-
-  it('clearSession limpia localStorage', () => {
-    saveSession('tok', { id: 1 });
-    clearSession();
-    expect(localStorage.getItem('pp_token')).toBeNull();
-    expect(localStorage.getItem('pp_user')).toBeNull();
-    expect(currentUser()).toBeNull();
   });
 });
