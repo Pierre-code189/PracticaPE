@@ -180,15 +180,3 @@ class Lead(Base):
     type = Column(String(50), default="contact")
     status = Column(String(50), default="new")
     created_at = Column(DateTime, default=now)
-
-
-class Event(Base):
-    __tablename__ = "events"
-    id = Column(Integer, primary_key=True)
-    kind = Column(String(100), default="")
-    payload = Column(Text, default="")
-    created_at = Column(DateTime, default=now)
-
-
-def log_event(db, kind, payload=""):
-    db.add(Event(kind=kind, payload=str(payload)[:2000]))
