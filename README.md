@@ -51,15 +51,3 @@ Cómo usarla:
 3. **Navegador**: clics reales por página, 0 errores de consola, responsive 360/780/1024.
 4. **Consistencia**: todo dato visible sale de la API; nada de contadores ni tarjetas inventadas.
 5. **Tests del Frontend**: `cd frontend-react && npm test -- --run`.
-
-## Estructura del Proyecto
-
-```text
-├── .github/workflows/   # CI/CD y pruebas E2E automatizadas
-├── .stitch/             # Diseños fuente HTML y tokens de marca (DESIGN.md)
-├── backend/             # API REST en FastAPI, modelos y scripts de administración
-├── docs/                # Documentación funcional y contratos de API (CONTRATO.md)
-├── frontend-react/      # Aplicación SPA en React + JSX + Tailwind
-├── scripts/             # Utilidades de migración y carga de BD demo
-├── docker-compose.yml   # Orquestación de servicios
-└── practicape-demo.db   # Base de datos SQLite sanitizada para demostración
