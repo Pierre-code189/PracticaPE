@@ -1,4 +1,4 @@
-# PrácticaPE v2 — dependencias del backend
+# PrácticaPE v2 — Dependencias del Backend
 fastapi==0.165.0
 uvicorn==0.54.0
 pydantic==2.14.4
@@ -14,5 +14,5 @@ google-api-python-client==2.202.0
 google-auth==2.62.2
 google-auth-httplib2==0.4.4
 google-auth-oauthlib==1.5.0
-# pruebas
+# PRUEBAS
 pytest==9.2.0
