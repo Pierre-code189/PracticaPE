@@ -205,7 +205,7 @@ Enviando…
 </div>
 <div className="flex-1 min-w-0">
 <p className="font-headline-s text-body-s font-semibold text-on-surface leading-tight">Mesa de Ayuda Regional</p>
-<span className="font-body-m text-body-m text-primary hover:underline font-semibold block truncate">
+<span className="font-body-m text-body-m text-on-surface-variant font-semibold block truncate">
                 [correo institucional]
               </span>
 <div className="flex items-center gap-1.5 mt-1 text-[11px] font-body-s text-on-surface-variant">
@@ -226,10 +226,6 @@ Enviando…
 </div>
 <p className="font-body-m text-body-m font-semibold text-on-surface mt-0.5">[número de WhatsApp]</p>
 <p className="text-[11px] font-body-s text-on-surface-variant mt-0.5">Lunes a viernes de 8:30 am a 6:00 pm</p>
-<span className="inline-flex items-center gap-1 text-[12px] font-body-s font-semibold text-primary hover:text-primary-container mt-2" rel="noopener noreferrer" target="_blank">
-<span>Abrir chat de WhatsApp</span>
-<span className="material-symbols-outlined text-[14px]">arrow_forward</span>
-</span>
 </div>
 </div>
 {/* Canal 3: Oficina Regional */}
@@ -286,10 +282,10 @@ Enviando…
 <span className="material-symbols-outlined text-primary text-[18px]">location_on</span>
 <h4 className="font-headline-s text-body-s font-bold text-on-surface uppercase tracking-wide">Ubicación en Piura</h4>
 </div>
-<span className="font-body-s text-[11px] text-primary hover:underline font-semibold flex items-center gap-0.5" target="_blank">
+<a href="https://www.google.com/maps/dir/?api=1&destination=Av.%20Ramon%20Mujica,%20San%20Eduardo,%20Piura,%20Peru" target="_blank" rel="noopener noreferrer" className="font-body-s text-[11px] text-primary hover:underline font-semibold flex items-center gap-0.5">
 <span>Cómo llegar</span>
 <span className="material-symbols-outlined text-[13px]">open_in_new</span>
-</span>
+</a>
 </div>
 {/* Data Location Element with Visual Pin styling overlay */}
 <div className="relative w-full h-48 rounded-lg overflow-hidden shadow-inner group">
@@ -401,10 +397,10 @@ Enviando…
           </p>
 </div>
 <div className="relative z-10 shrink-0">
-<span className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-surface-light text-primary font-headline-s text-body-m hover:bg-surface-elevated-light transition-all shadow-md active:scale-95 text-center" data-path="alianzas-institucionales">
+<a href="#contact-form" className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-surface-light text-primary font-headline-s text-body-m hover:bg-surface-elevated-light transition-all shadow-md active:scale-95 text-center cursor-pointer">
 <span>Agendar reunión de convenio</span>
 <span className="material-symbols-outlined text-[18px]">calendar_month</span>
-</span>
+</a>
 </div>
 </div>
 </section>

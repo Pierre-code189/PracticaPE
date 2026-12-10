@@ -359,9 +359,9 @@ export default function PrivacidadStitch(){
                   Escribir a protección de datos
                 </button>
                 {/* Enlace secundario */}
-                <span className="inline-flex items-center text-sm font-semibold text-[#0E7C66] dark:text-[#4FC3A7] hover:underline underline-offset-4">
+                <a href="#seccion-8" className="inline-flex items-center text-sm font-semibold text-[#0E7C66] dark:text-[#4FC3A7] hover:underline underline-offset-4">
                   Ver aviso de cookies &rarr;
-                </span>
+                </a>
               </div>
             </div>
           </div>

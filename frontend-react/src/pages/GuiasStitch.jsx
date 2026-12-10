@@ -11,7 +11,7 @@ export default function GuiasStitch(){
 <div className="max-w-[1200px] mx-auto px-margin relative z-10">
 {/* Breadcrumb */}
 <nav aria-label="Migas de pan" className="flex items-center gap-space-xs text-ink-secondary-light font-body-s text-body-s mb-space-md">
-<a className="hover:text-primary transition-colors flex items-center gap-1" data-path="ofertas" href="/">
+<a className="hover:text-primary transition-colors flex items-center gap-1" data-path="inicio" href="/">
 <span className="material-symbols-outlined text-[16px]">home</span>
 <span>Inicio</span>
 </a>
