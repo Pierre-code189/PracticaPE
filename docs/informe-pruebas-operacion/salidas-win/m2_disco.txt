@@ -1,0 +1,5 @@
+C:\Users\Pierre> ssh root@5.189.144.152
+root@vmi3637994:~# df -h /root
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1       145G   65G   80G  45% /
+root@vmi3637994:~# exit

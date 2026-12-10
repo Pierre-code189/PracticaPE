@@ -1,0 +1,14 @@
+C:\Users\Pierre> ssh root@5.189.144.152
+root@vmi3637994:~# ufw status numbered
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 22/tcp                     ALLOW IN    Anywhere                   # SSH
+[ 2] 80/tcp                     ALLOW IN    Anywhere                   # HTTP
+[ 3] 443/tcp                    ALLOW IN    Anywhere                   # HTTPS
+[ 4] 22/tcp (v6)                ALLOW IN    Anywhere (v6)              # SSH
+[ 5] 80/tcp (v6)                ALLOW IN    Anywhere (v6)              # HTTP
+[ 6] 443/tcp (v6)               ALLOW IN    Anywhere (v6)              # HTTPS
+
+root@vmi3637994:~# exit

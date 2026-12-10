@@ -1,0 +1,8 @@
+INFO:     127.0.0.1:59488 - "POST /health HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:59504 - "GET /jobs?district=Castilla&limit=2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59520 - "GET /jobs/10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59530 - "POST /auth/request-otp HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:59534 - "POST /health HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:59542 - "GET /jobs?limit=500 HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:59544 - "GET /jobs/999999 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59554 - "POST /auth/request-otp HTTP/1.1" 200 OK

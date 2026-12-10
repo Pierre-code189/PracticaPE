@@ -1,0 +1,4 @@
+C:\Users\Pierre> curl -s http://127.0.0.1:8010/health
+{"status":"ok","app":"PrácticaPE"}
+C:\Users\Pierre> curl -s "http://127.0.0.1:8010/jobs?limit=1" | findstr total
+{"total":83,

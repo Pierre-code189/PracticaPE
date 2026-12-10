@@ -1,0 +1,13 @@
+Caso 4
+C:\Users\Pierre> curl -s http://127.0.0.1:8010/
+{"detail":"Frontend no construido (npm run build)"}
+HTTP: 404
+C:\Users\Pierre> curl -s http://127.0.0.1:8010/jobs?limit=2
+{"total":83,"items":[{"id":89,"title":"Asistente de almacén / Piura","description":"Asistente de almacén / Piura\nSe precisa Urgente\r\n                \r\n        \r\n    \r\n        \r\n            Asistente de almacén [...]
+HTTP: 200
+C:\Users\Pierre> curl -s http://127.0.0.1:8010/jobs/999999
+{"detail":"Oferta no encontrada"}
+HTTP: 404
+C:\Users\Pierre> curl -s -X POST -H "Content-Type: application/json" -d "{\"email\": \"\", \"role\": \"candidate\", \"name\": \"QA Laptop\"}" http://127.0.0.1:8010/auth/request-otp
+{"detail":[{"type":"value_error","loc":["body","email"],"msg":"value is not a valid email address: An email address must have an @-sign.","input":"","ctx":{"reason":"An email address must have an @-sign."}}]}
+HTTP: 422

@@ -1,0 +1,11 @@
+C:\Users\Pierre\Escritorio\proyectos\PracticaPE\backend> python -m venv venv
+C:\Users\Pierre\Escritorio\proyectos\PracticaPE\backend> venv\Scripts\activate
+C:\Users\Pierre\Escritorio\proyectos\PracticaPE\backend> pip install -r requirements.txt
+Collecting fastapi==0.165.0 (from -r requirements.txt (line 2))
+Collecting uvicorn==0.54.0 (from -r requirements.txt (line 3))
+Collecting pydantic==2.14.4 (from -r requirements.txt (line 4))
+Collecting sqlalchemy==2.1.9 (from -r requirements.txt (line 7))
+Collecting psycopg[binary] (from -r requirements.txt (line 20))
+[...] se recorta la lista de paquetes
+Successfully installed fastapi-0.165.0 psycopg-3.3.10 psycopg-binary-3.3.10 sqlalchemy-2.1.9 uvicorn-0.54.0 [...]
+[...] (la línea sigue con los demás paquetes)

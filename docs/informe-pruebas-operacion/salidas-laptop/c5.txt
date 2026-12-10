@@ -1,0 +1,13 @@
+Caso 5
+C:\Users\Pierre> curl -s http://127.0.0.1:8010/
+{"detail":"Frontend no construido (npm run build)"}
+HTTP: 404
+C:\Users\Pierre> curl -s http://127.0.0.1:8010/jobs?district=Castilla&limit=2
+{"total":4,"items":[{"id":46,"title":"Practicante de Márketing — LA ESTACION MAR Y BRASAS (Castilla, Piura)","description":"Practicante de Márketing — LA ESTACION MAR Y BRASAS (Castilla, Piura)\nRestaurante piurano espec [...]
+HTTP: 200
+C:\Users\Pierre> curl -s http://127.0.0.1:8010/jobs/abc
+{"detail":[{"type":"int_parsing","loc":["path","job_id"],"msg":"Input should be a valid integer, unable to parse string as an integer","input":"abc"}]}
+HTTP: 422
+C:\Users\Pierre> curl -s -X POST -H "Content-Type: application/json" -d "{\"email\": \"qa.lap5@practicape-test.pe\", \"role\": \"candidate\", \"name\": \"QA Laptop\"}" http://127.0.0.1:8010/auth/request-otp
+{"ok":true,"email":"qa.lap5@practicape-test.pe","user_id":22,"channel":"none","message":"El servidor no pudo enviar el código","dev_code":"884381"}
+HTTP: 200

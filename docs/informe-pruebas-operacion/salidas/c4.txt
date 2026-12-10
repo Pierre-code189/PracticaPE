@@ -1,0 +1,9 @@
+pierre@vmi3637994:~/pruebas$ # CASO 4 — P1=público · P2=sin filtros · P3=id inexistente · P4=email vacío
+$ curl -s https://practicape.apioai.online/health
+{"status":"ok","app":"PrácticaPE"}  [HTTP 200]
+$ curl -s "http://127.0.0.1:8002/jobs?limit=3" | head -c 120
+{"total":83,"items":[{"id":89,"title":"Asistente de almacén / Piura","description":"Asistente de almacén / Piura\nSe p...  [HTTP 200]
+$ curl -s -w " [HTTP %{http_code}]" http://127.0.0.1:8002/jobs/999999
+{"detail":"Oferta no encontrada"} [HTTP 404]
+$ curl -s -w " [HTTP %{http_code}]" -X POST http://127.0.0.1:8080/auth/request-otp -H "Content-Type: application/json" -d "{\"email\":\"\"}"
+{"detail":[{"type":"value_error","loc":["body","email"],"msg":"value is not a valid email address: An email address must have an @-sign.","input":"","ctx":{"reason":"An email address must have an @-sign."}}]} [HTTP 422]

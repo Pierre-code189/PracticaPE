@@ -1,0 +1,6 @@
+C:\Users\Pierre> curl -s -w "%{time_total} s\n" -o nul http://127.0.0.1:8010/health
+0.016 s
+0.016 s
+0.018 s
+0.014 s
+0.017 s

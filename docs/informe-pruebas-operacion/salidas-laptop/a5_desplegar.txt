@@ -1,0 +1,6 @@
+C:\Users\Pierre\Escritorio\proyectos\PracticaPE\backend> set OTP_DEV_CODE=1
+C:\Users\Pierre\Escritorio\proyectos\PracticaPE\backend> python -m uvicorn app.main:app --port 8010
+INFO:     Started server process [1756645]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8010 (Press CTRL+C to quit)

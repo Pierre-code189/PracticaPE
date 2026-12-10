@@ -1,0 +1,4 @@
+C:\Users\Pierre> git --version
+git version 2.43.0
+C:\Users\Pierre> python --version
+Python 3.14.9

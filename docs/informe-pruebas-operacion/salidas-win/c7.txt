@@ -1,0 +1,16 @@
+C:\Users\Pierre> curl -s -X POST -w "\nHTTP: %{http_code}\n" https://practicape.apioai.online/health
+{"detail":"Method Not Allowed"}
+HTTP: 405
+
+C:\Users\Pierre> curl -s -w "\nHTTP: %{http_code}\n" "https://practicape.apioai.online/jobs?limit=2"
+{"total":83,"items":[{"id":89,"title":"Asistente de almacén / Piura","description":"Asistente de almacén / Piura\nSe precisa Urgente\r\n                \r\n        \r\n    \r\n        \r\n            Asistent [...]
+
+C:\Users\Pierre> curl -s -w "\nHTTP: %{http_code}\n" https://practicape.apioai.online/jobs/abc
+{"detail":[{"type":"int_parsing","loc":["path","job_id"],"msg":"Input should be a valid integer, unable to parse string as an integer","input":"abc"}]}
+HTTP: 422
+
+C:\Users\Pierre> ssh root@5.189.144.152
+root@vmi3637994:~# curl -s -X POST -w '\nHTTP: %{http_code}\n' -H 'Content-Type: application/json' -d '{"email":"no-es-un-correo"}' http://127.0.0.1:8080/auth/request-otp
+{"detail":[{"type":"value_error","loc":["body","email"],"msg":"value is not a valid email address: An email address must have an @-sign.","input":"no-es-un-correo","ctx":{"reason":"An email address must have an @-sign."}}]}
+HTTP: 422
+root@vmi3637994:~# exit

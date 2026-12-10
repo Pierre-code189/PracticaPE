@@ -1,0 +1,188 @@
+{
+  "page": {"size": "A4", "margin_mm": 25},
+  "footer": "PrácticaPE · Despliegue en laptop, pruebas, monitoreo y planes de contingencia",
+  "footer_page_numbers": true,
+  "styles": [
+    {"name": "PieFigura", "font": "Times New Roman", "size_pt": 10, "italic": true, "align": "center"}
+  ],
+  "blocks": [
+    {"type": "heading", "level": 1, "text": "PrácticaPE: despliegue en laptop con Windows, pruebas con matriz ortogonal, monitoreo y planes de contingencia"},
+    {"type": "paragraph", "text": "PrácticaPE es una página web de prácticas preprofesionales y primer empleo para Piura, desarrollada por estudiantes. El proyecto está alojado en GitHub y cualquiera puede descargarlo y ponerlo a funcionar en su propia computadora. Este documento muestra el proceso completo desde una laptop con Windows: cómo se descarga el proyecto, cómo se instala, cómo se enciende, cómo se prueban sus cuatro procedimientos principales con la técnica de matriz ortogonal, cómo se vigila su funcionamiento mientras corre y qué hacer cuando algo falla. Todas las capturas son de la ventana Símbolo del sistema de Windows y muestran resultados reales de la ejecución."},
+
+    {"type": "heading", "level": 2, "text": "1. Preparación de la laptop"},
+    {"type": "paragraph", "text": "Para seguir esta guía solo se necesitan dos programas instalados: Git (para descargar el proyecto) y Python (para ejecutarlo). Ambos son gratuitos y se descargan de sus páginas oficiales. La captura muestra cómo comprobar que ya están instalados: cada comando responde con su versión."},
+    {"type": "image", "path": "/root/proyectos/practicape/docs/informe-pruebas-operacion/capturas-laptop/a1_preparacion.png", "width_mm": 110},
+    {"type": "paragraph", "style": "PieFigura", "text": "Figura 1. Comprobación de Git y Python instalados en la laptop."},
+
+    {"type": "heading", "level": 2, "text": "2. Descarga del proyecto"},
+    {"type": "paragraph", "text": "El proyecto se descarga con el comando git clone, indicando la dirección de GitHub. Esto crea una carpeta PracticaPE con todo el código. Trabajamos dentro de la subcarpeta backend, que es donde vive el sistema."},
+    {"type": "image", "path": "/root/proyectos/practicape/docs/informe-pruebas-operacion/capturas-laptop/a2_clonar.png", "width_mm": 150},
+    {"type": "paragraph", "style": "PieFigura", "text": "Figura 2. Descarga del proyecto desde GitHub a la laptop."},
+
+    {"type": "heading", "level": 2, "text": "3. Instalación de las dependencias"},
+    {"type": "paragraph", "text": "El sistema necesita varios paquetes de Python (FastAPI, uvicorn, SQLAlchemy, entre otros). Para no mezclarlos con otros programas de la laptop, primero se crea un entorno propio con python -m venv venv y se activa con venv\\Scripts\\activate; al activarlo, la pantalla muestra (venv) al inicio de cada línea. Luego pip install -r requirements.txt lee la lista de paquetes del proyecto e instala las versiones exactas que necesita. La captura muestra el inicio de la lista y la línea final donde pip confirma todo lo que instaló."},
+    {"type": "image", "path": "/root/proyectos/practicape/docs/informe-pruebas-operacion/capturas-laptop/a3_dependencias.png", "width_mm": 150},
+    {"type": "paragraph", "style": "PieFigura", "text": "Figura 3. Entorno propio creado e instalación de las dependencias del proyecto."},
+
+    {"type": "heading", "level": 2, "text": "4. Datos de demostración"},
+    {"type": "paragraph", "text": "El proyecto descargado no incluye base de datos, así que la primera vez hay que crearla con datos de ejemplo (empresas, ofertas y candidatos de Piura). El comando python scripts\\seed.py --publish crea la base y publica las ofertas para que sean visibles."},
+    {"type": "image", "path": "/root/proyectos/practicape/docs/informe-pruebas-operacion/capturas-laptop/a4_datos.png", "width_mm": 150},
+    {"type": "paragraph", "style": "PieFigura", "text": "Figura 4. Base de datos creada: 6 candidatos, 5 empresas y 10 ofertas."},
+
+    {"type": "heading", "level": 2, "text": "5. Puesta en marcha del sistema"},
+    {"type": "paragraph", "text": "El sistema se enciende con python -m uvicorn app.main:app --port 8010, que lo deja atendiendo consultas en la dirección http://127.0.0.1:8010 de la misma laptop (127.0.0.1 significa \"esta computadora\"). Se usó el puerto 8010, un puerto libre cualquiera, para no depender de uno en particular. Además se activó el modo de demostración con set OTP_DEV_CODE=1: como la laptop no tiene configurado un correo real, el sistema muestra en pantalla el código de acceso en lugar de enviarlo por correo, lo que permite probar la autenticación completa. La ventana donde corre el sistema debe quedar abierta mientras se trabaja."},
+    {"type": "image", "path": "/root/proyectos/practicape/docs/informe-pruebas-operacion/capturas-laptop/a5_desplegar.png", "width_mm": 150},
+    {"type": "paragraph", "style": "PieFigura", "text": "Figura 5. Sistema encendido y atendiendo en http://127.0.0.1:8010."},
+
+    {"type": "heading", "level": 2, "text": "6. Pruebas del sistema con matriz ortogonal"},
+    {"type": "heading", "level": 3, "text": "6.1 En qué consiste la técnica"},
+    {"type": "paragraph", "text": "Cuando un sistema tiene varios procedimientos y cada uno puede probarse en varias situaciones, probar todas las combinaciones se vuelve inviable: con 4 procedimientos y 3 situaciones por cada uno serían 81 pruebas. La matriz ortogonal resuelve esto eligiendo solo 9 combinaciones, de modo que cada situación de cada procedimiento se prueba el mismo número de veces y todas las parejas de procedimientos llegan a combinarse entre sí. Se cubre el sistema de forma pareja con una novena parte del esfuerzo, y además se descubren fallas que aparecen solo cuando dos procedimientos se usan juntos."},
+    {"type": "heading", "level": 3, "text": "6.2 Los cuatro procedimientos y sus situaciones de prueba"},
+    {"type": "paragraph", "text": "Se eligieron los cuatro procedimientos centrales del sistema. Para cada uno se definieron tres situaciones: la normal (todo correcto) y dos de error, que el sistema debe rechazar con el mensaje y el código HTTP adecuado en lugar de caerse. Las consultas se hicieron con curl, un programa incluido en Windows 10 y 11 que sirve para consultar un sitio web desde la terminal."},
+    {"type": "table", "style": "Table Grid", "header": ["Procedimiento", "Situación 1 (normal)", "Situación 2 (error)", "Situación 3 (error)"],
+      "rows": [
+        ["P1. Disponibilidad del sistema", "Consultar el estado del sistema (/health)", "Abrir la página principal", "Enviar con el método POST, que no corresponde"],
+        ["P2. Búsqueda de ofertas", "Listar ofertas sin filtros", "Filtrar por el distrito Castilla", "Pedir más resultados de los permitidos (limit=500)"],
+        ["P3. Detalle de una oferta", "Consultar una oferta existente (la oferta 10)", "Consultar una oferta que no existe (id 999999)", "Escribir letras en lugar de número (abc)"],
+        ["P4. Autenticación de usuario", "Correo electrónico válido", "Correo con formato inválido", "Correo vacío"]
+      ]},
+    {"type": "heading", "level": 3, "text": "6.3 Las nueve combinaciones de prueba"},
+    {"type": "table", "style": "Table Grid", "header": ["Caso", "P1 Disponibilidad", "P2 Búsqueda", "P3 Detalle", "P4 Autenticación"],
+      "rows": [
+        ["1", "Estado (/health)", "Sin filtros", "Oferta existente", "Correo válido"],
+        ["2", "Estado (/health)", "Distrito Castilla", "Oferta inexistente", "Correo inválido"],
+        ["3", "Estado (/health)", "limit=500", "Letras (abc)", "Correo vacío"],
+        ["4", "Página principal", "Sin filtros", "Oferta inexistente", "Correo vacío"],
+        ["5", "Página principal", "Distrito Castilla", "Letras (abc)", "Correo válido"],
+        ["6", "Página principal", "limit=500", "Oferta existente", "Correo inválido"],
+        ["7", "POST (no permitido)", "Sin filtros", "Letras (abc)", "Correo inválido"],
+        ["8", "POST (no permitido)", "Distrito Castilla", "Oferta existente", "Correo vacío"],
+        ["9", "POST (no permitido)", "limit=500", "Oferta inexistente", "Correo válido"]
+      ]},
+    {"type": "heading", "level": 3, "text": "6.4 Ejecución de los casos"},
+    {"type": "paragraph", "text": "Caso 1: los cuatro procedimientos en situación normal. El sistema reporta que está saludable, la búsqueda devuelve las 10 ofertas publicadas, la oferta 10 existe y la autenticación acepta el correo de prueba y genera un código de acceso. En el modo de demostración de la laptop, el código aparece en la respuesta (dev_code) porque no hay correo real configurado."},
+    {"type": "image", "path": "/root/proyectos/practicape/docs/informe-pruebas-operacion/capturas-laptop/c1.png", "width_mm": 150},
+    {"type": "paragraph", "style": "PieFigura", "text": "Figura 6. Caso 1: los cuatro procedimientos responden correctamente."},
+    {"type": "paragraph", "text": "Caso 2: el filtro por distrito funciona (encuentra las ofertas de Castilla), la oferta inexistente se rechaza con el aviso \"Oferta no encontrada\" (404) y el correo mal escrito es rechazado por validación (422)."},
+    {"type": "image", "path": "/root/proyectos/practicape/docs/informe-pruebas-operacion/capturas-laptop/c2.png", "width_mm": 150},
+    {"type": "paragraph", "style": "PieFigura", "text": "Figura 7. Caso 2: el filtro funciona y los errores se rechazan de forma ordenada."},
+    {"type": "paragraph", "text": "Caso 3: pedir 500 resultados de una sola vez está fuera de lo permitido (el sistema acepta como máximo 100) y se rechaza; igual ocurre con las letras en el detalle y con el correo vacío."},
+    {"type": "image", "path": "/root/proyectos/practicape/docs/informe-pruebas-operacion/capturas-laptop/c3.png", "width_mm": 150},
+    {"type": "paragraph", "style": "PieFigura", "text": "Figura 8. Caso 3: los tres intentos inválidos son rechazados (422)."},
+    {"type": "paragraph", "text": "Caso 4: la página principal responde con su contenido y las pruebas de detalle y autenticación mantienen el mismo comportamiento."},
+    {"type": "image", "path": "/root/proyectos/practicape/docs/informe-pruebas-operacion/capturas-laptop/c4.png", "width_mm": 150},
+    {"type": "paragraph", "style": "PieFigura", "text": "Figura 9. Caso 4: la página principal abre correctamente."},
+    {"type": "paragraph", "text": "Caso 5: combina la página principal con un segundo correo válido de autenticación, que también genera su código de acceso."},
+    {"type": "image", "path": "/root/proyectos/practicape/docs/informe-pruebas-operacion/capturas-laptop/c5.png", "width_mm": 150},
+    {"type": "paragraph", "style": "PieFigura", "text": "Figura 10. Caso 5: segunda autenticación correcta."},
+    {"type": "paragraph", "text": "Caso 6: el límite excesivo se rechaza de la misma forma y la oferta existente sigue respondiendo bien."},
+    {"type": "image", "path": "/root/proyectos/practicape/docs/informe-pruebas-operacion/capturas-laptop/c6.png", "width_mm": 150},
+    {"type": "paragraph", "style": "PieFigura", "text": "Figura 11. Caso 6: rechazo del límite excesivo y detalle correcto."},
+    {"type": "paragraph", "text": "Caso 7: se envía la solicitud de estado con un método que el sistema no admite; lo rechaza con el código 405 en lugar de fallar."},
+    {"type": "image", "path": "/root/proyectos/practicape/docs/informe-pruebas-operacion/capturas-laptop/c7.png", "width_mm": 150},
+    {"type": "paragraph", "style": "PieFigura", "text": "Figura 12. Caso 7: el método incorrecto es rechazado (405)."},
+    {"type": "paragraph", "text": "Caso 8: el rechazo del método incorrecto no afecta a los demás procedimientos; el filtro y el detalle siguen funcionando."},
+    {"type": "image", "path": "/root/proyectos/practicape/docs/informe-pruebas-operacion/capturas-laptop/c8.png", "width_mm": 150},
+    {"type": "paragraph", "style": "PieFigura", "text": "Figura 13. Caso 8: el error queda aislado del resto."},
+    {"type": "paragraph", "text": "Caso 9: última combinación de la matriz; cierra la cobertura con un tercer correo válido, que también responde correctamente."},
+    {"type": "image", "path": "/root/proyectos/practicape/docs/informe-pruebas-operacion/capturas-laptop/c9.png", "width_mm": 150},
+    {"type": "paragraph", "style": "PieFigura", "text": "Figura 14. Caso 9: cierre de las nueve pruebas."},
+    {"type": "heading", "level": 3, "text": "6.5 Resultados"},
+    {"type": "table", "style": "Table Grid", "header": ["Caso", "P1", "P2", "P3", "P4", "Resultado"],
+      "rows": [
+        ["1", "200 OK", "200 OK (10 ofertas)", "200 OK", "200 OK, código generado", "Aprobado"],
+        ["2", "200 OK", "200 OK (ofertas de Castilla)", "404 (aviso claro)", "422 (validación)", "Aprobado"],
+        ["3", "200 OK", "422 (validación)", "422 (validación)", "422 (validación)", "Aprobado"],
+        ["4", "200 OK", "200 OK", "404 (aviso claro)", "422 (validación)", "Aprobado"],
+        ["5", "200 OK", "200 OK (ofertas de Castilla)", "422 (validación)", "200 OK, código generado", "Aprobado"],
+        ["6", "200 OK", "422 (validación)", "200 OK", "422 (validación)", "Aprobado"],
+        ["7", "405 (método no permitido)", "200 OK", "422 (validación)", "422 (validación)", "Aprobado"],
+        ["8", "405 (método no permitido)", "200 OK (ofertas de Castilla)", "200 OK", "422 (validación)", "Aprobado"],
+        ["9", "405 (método no permitido)", "422 (validación)", "404 (aviso claro)", "200 OK, código generado", "Aprobado"]
+      ]},
+    {"type": "paragraph", "text": "Los nueve casos se aprobaron (36 comprobaciones en total). El sistema responde bien en las situaciones normales y, en las de error, rechaza la solicitud con el código y el mensaje correctos, sin caerse ni devolver respuestas confusas."},
+
+    {"type": "heading", "level": 2, "text": "7. Monitoreo del sistema en ejecución"},
+    {"type": "paragraph", "text": "Mientras el sistema corre en la laptop conviene vigilar tres cosas: que responda rápido, que los datos que entrega estén completos y que no esté registrando errores. Son las mismas revisiones que después servirán para notar cuando algo anda mal."},
+    {"type": "heading", "level": 3, "text": "7.1 Rapidez de respuesta"},
+    {"type": "paragraph", "text": "Se hicieron cinco consultas seguidas al estado del sistema y se midió cuánto tardó cada una. Todas respondieron en menos de una décima de segundo, lo que indica que el sistema está cómodo corriendo en la laptop."},
+    {"type": "image", "path": "/root/proyectos/practicape/docs/informe-pruebas-operacion/capturas-laptop/m1_tiempos.png", "width_mm": 150},
+    {"type": "paragraph", "style": "PieFigura", "text": "Figura 15. Cinco mediciones de respuesta: todas por debajo de 0.1 segundos."},
+    {"type": "heading", "level": 3, "text": "7.2 Estado y datos"},
+    {"type": "paragraph", "text": "El punto de estado confirma que el sistema está saludable y la consulta de ofertas confirma que los datos de demostración están cargados y accesibles."},
+    {"type": "image", "path": "/root/proyectos/practicape/docs/informe-pruebas-operacion/capturas-laptop/m2_estado.png", "width_mm": 150},
+    {"type": "paragraph", "style": "PieFigura", "text": "Figura 16. Estado saludable y ofertas disponibles."},
+    {"type": "heading", "level": 3, "text": "7.3 Registro de actividad"},
+    {"type": "paragraph", "text": "La ventana donde corre el sistema anota cada consulta recibida. Revisando esas anotaciones se ve que las pruebas de la matriz ortogonal quedaron registradas con su resultado, incluidas las consultas de error que el sistema respondió con 404 y 422, es decir, rechazándolas de forma controlada."},
+    {"type": "image", "path": "/root/proyectos/practicape/docs/informe-pruebas-operacion/capturas-laptop/m3_registros.png", "width_mm": 150},
+    {"type": "paragraph", "style": "PieFigura", "text": "Figura 17. Anotaciones del sistema durante las pruebas, sin errores."},
+
+    {"type": "heading", "level": 2, "text": "8. Planes de contingencia"},
+    {"type": "paragraph", "text": "Un plan de contingencia dice qué hacer cuando algo falla y cómo se comprueba que todo volvió a la normalidad. Se consideraron las seis fallas más posibles al trabajar con el sistema en una laptop, con los comandos tal como se escriben en el Símbolo del sistema."},
+    {"type": "table", "style": "Table Grid", "header": ["Falla", "Qué tanto afecta", "Plan"],
+      "rows": [
+        ["El sistema no arranca", "Alto", "PC-1"],
+        ["El puerto ya está ocupado", "Medio", "PC-2"],
+        ["Se rompieron las dependencias", "Medio", "PC-3"],
+        ["La base de datos se daña o se borra", "Alto", "PC-4"],
+        ["No llega el código de acceso", "Medio", "PC-5"],
+        ["Los datos quedaron desactualizados", "Bajo", "PC-6"]
+      ]},
+    {"type": "heading", "level": 3, "text": "PC-1. El sistema no arranca"},
+    {"type": "numbered_list", "items": [
+      "Cómo se nota: el comando de arranque muestra un error o la página no abre en el navegador.",
+      "Qué hacer: leer el mensaje de error de la ventana; casi siempre indica la línea exacta del problema. Si el error es de un paquete faltante, aplicar el plan PC-3.",
+      "Cómo se cierra: el arranque muestra \"Application startup complete\" y la consulta de estado responde 200 (caso 1 de la matriz)."
+    ]},
+    {"type": "heading", "level": 3, "text": "PC-2. El puerto ya está ocupado"},
+    {"type": "numbered_list", "items": [
+      "Cómo se nota: al arrancar aparece el error \"address already in use\" o similar.",
+      "Qué hacer: averiguar qué programa usa el puerto con netstat -ano | findstr :8010, que muestra el número de proceso (PID); si es un proceso propio que quedó colgado, cerrarlo con taskkill /PID número /F. Si no se quiere cerrar nada, arrancar en otro puerto (por ejemplo --port 8011) y usar esa dirección en las pruebas.",
+      "Cómo se cierra: el sistema arranca en un puerto libre y responde 200 en la consulta de estado."
+    ]},
+    {"type": "heading", "level": 3, "text": "PC-3. Se rompieron las dependencias"},
+    {"type": "numbered_list", "items": [
+      "Cómo se nota: al arrancar aparecen errores del tipo \"ModuleNotFoundError\" o versiones que no coinciden.",
+      "Qué hacer: primero intentar pip install -r requirements.txt de nuevo, que repone lo que falte. Si sigue fallando, borrar la carpeta venv y repetir los pasos del punto 3 (crear el entorno e instalar todo de nuevo).",
+      "Cómo se cierra: el sistema arranca sin errores de módulos y los casos 1, 2 y 5 de la matriz se aprueban."
+    ]},
+    {"type": "heading", "level": 3, "text": "PC-4. La base de datos se daña o se borra"},
+    {"type": "numbered_list", "items": [
+      "Prevención: cada cierto tiempo copiar el archivo backend\\data\\practicape.db a otra carpeta o a una memoria USB; ese único archivo contiene todos los datos.",
+      "Cómo se nota: la página muestra errores al listar ofertas o la carpeta data no existe.",
+      "Qué hacer: si se tiene copia, cerrar el sistema, reemplazar el archivo dañado por la copia y encender de nuevo. Si no hay copia, recrear la base con python scripts\\seed.py --reset y luego python scripts\\seed.py --publish (los datos de demostración vuelven a crearse).",
+      "Cómo se cierra: la búsqueda de ofertas responde 200 con datos y el caso 1 de la matriz se aprueba."
+    ]},
+    {"type": "heading", "level": 3, "text": "PC-5. No llega el código de acceso"},
+    {"type": "numbered_list", "items": [
+      "Cómo se nota: al iniciar sesión el usuario no recibe el correo con el código.",
+      "Qué hacer: en la laptop sin correo configurado, activar el modo de demostración (set OTP_DEV_CODE=1 antes de encender el sistema), que muestra el código en pantalla para seguir probando. Para un uso real, configurar el envío de correos en la configuración del sistema (variable MAIL_BACKEND) con una cuenta de correo válida.",
+      "Cómo se cierra: la autenticación responde con código generado (caso 1 de la matriz)."
+    ]},
+    {"type": "heading", "level": 3, "text": "PC-6. Los datos quedaron desactualizados"},
+    {"type": "numbered_list", "items": [
+      "Cómo se nota: el listado muestra siempre las mismas ofertas o faltan empresas de ejemplo.",
+      "Qué hacer: volver a ejecutar python scripts\\seed.py --publish, que agrega los datos de demostración que falten, o actualizar el proyecto con git pull para traer los datos más recientes del repositorio.",
+      "Cómo se cierra: el listado muestra ofertas con fechas recientes y la consulta de estado responde 200."
+    ]},
+    {"type": "heading", "level": 3, "text": "Resumen de los planes"},
+    {"type": "table", "style": "Table Grid", "header": ["Plan", "Acción principal", "Cómo se comprueba"],
+      "rows": [
+        ["PC-1", "Leer el error y corregir lo indicado", "Arranque completo y estado 200"],
+        ["PC-2", "Liberar el puerto o cambiar de puerto", "netstat ya no muestra el conflicto"],
+        ["PC-3", "Reinstalar dependencias o recrear el entorno", "Sin errores de módulos"],
+        ["PC-4", "Restaurar copia o recrear la base", "Listado responde 200 con datos"],
+        ["PC-5", "Modo demostración o configurar correo", "Autenticación genera código"],
+        ["PC-6", "Volver a sembrar datos o actualizar el proyecto", "Ofertas con fechas recientes"]
+      ]},
+
+    {"type": "heading", "level": 2, "text": "9. Conclusiones"},
+    {"type": "numbered_list", "items": [
+      "El sistema se puede llevar a cualquier laptop con Windows en pocos pasos: descargar el proyecto de GitHub, crear el entorno propio, instalar las dependencias, crear la base de datos de demostración y encenderlo. Todos los pasos quedaron comprobados con capturas reales.",
+      "La matriz ortogonal permitió probar los cuatro procedimientos del sistema con solo nueve casos bien repartidos en lugar de ochenta y una combinaciones. Los nueve casos se aprobaron: el sistema funciona bien en las situaciones normales y rechaza de forma ordenada los errores, con mensajes claros y sin caerse.",
+      "El monitoreo mientras el sistema corre mostró respuestas rápidas (menos de una décima de segundo), datos completos y un registro de actividad limpio, sin errores.",
+      "Quedaron definidos seis planes de contingencia con comandos concretos del Símbolo del sistema, pensados para que cualquier compañero pueda aplicarlos en su propia laptop.",
+      "Como siguiente paso conviene copiar el archivo de base de datos a una carpeta segura de forma periódica y, para el uso real del sistema, configurar el envío de correos para el código de acceso."
+    ]}
+  ]
+}

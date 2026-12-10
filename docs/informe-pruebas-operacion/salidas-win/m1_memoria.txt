@@ -1,0 +1,8 @@
+C:\Users\Pierre> ssh root@5.189.144.152
+root@vmi3637994:~# uptime
+ 23:38:18 up 19 days, 12:38,  3 users,  load average: 1.14, 1.47, 2.62
+root@vmi3637994:~# free -h
+               total        used        free      shared  buff/cache   available
+Mem:            23Gi       5.1Gi        14Gi       110Mi       3.9Gi        18Gi
+Swap:          4.0Gi        17Mi       4.0Gi
+root@vmi3637994:~# exit

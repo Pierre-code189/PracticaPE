@@ -1,0 +1,13 @@
+Caso 6
+C:\Users\Pierre> curl -s http://127.0.0.1:8010/
+{"detail":"Frontend no construido (npm run build)"}
+HTTP: 404
+C:\Users\Pierre> curl -s http://127.0.0.1:8010/jobs?limit=500
+{"detail":[{"type":"less_than_equal","loc":["query","limit"],"msg":"Input should be less than or equal to 100","input":"500","ctx":{"le":100}}]}
+HTTP: 422
+C:\Users\Pierre> curl -s http://127.0.0.1:8010/jobs/10
+{"id":10,"title":"Practicante de Gestión y Desarrollo Humano - Piura - PROMART","description":"Practicante de Gestión y Desarrollo Humano - Piura - PROMART\nConvocatoria para Practicante de Gestión y Desarrollo Humano -  [...]
+HTTP: 200
+C:\Users\Pierre> curl -s -X POST -H "Content-Type: application/json" -d "{\"email\": \"correo-mal-escrito\", \"role\": \"candidate\", \"name\": \"QA Laptop\"}" http://127.0.0.1:8010/auth/request-otp
+{"detail":[{"type":"value_error","loc":["body","email"],"msg":"value is not a valid email address: An email address must have an @-sign.","input":"correo-mal-escrito","ctx":{"reason":"An email address must have an @-sign."}}]}
+HTTP: 422

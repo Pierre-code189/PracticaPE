@@ -1,0 +1,4 @@
+pierre@vmi3637994:~$ curl -s -o /dev/null -w '%{http_code}' https://practicape.apioai.online && echo ' <- sitio público'
+200 <- sitio público
+pierre@vmi3637994:~$ curl -s https://practicape.apioai.online/health
+{"status":"ok","app":"PrácticaPE"}

@@ -4,12 +4,11 @@ import PublicHeader from './components/PublicHeader';
 import StitchInteractions from './components/StitchInteractions';
 
 // Pantallas migradas desde .stitch/designs/ — diseño oficial de Stitch en React.
-import HomeStitch from './pages/HomeStitch';
 import HomeRedesign from './pages/HomeRedesign';
-import OfertasStitch from './pages/OfertasStitch';
-import DetalleStitch from './pages/DetalleStitch';
-import MapaStitch from './pages/MapaStitch';
-import EmpresasStitch from './pages/EmpresasStitch';
+import OfertasReal from './pages/OfertasReal';
+import DetalleReal from './pages/DetalleReal';
+import MapaReal from './pages/MapaReal';
+import EmpresasReal from './pages/EmpresasReal';
 import GuiasStitch from './pages/GuiasStitch';
 import ScrapingStitch from './pages/ScrapingStitch';
 import DataBaseStitch from './pages/DataBaseStitch';
@@ -24,26 +23,25 @@ import './index.css';
 
 const qc = new QueryClient({ defaultOptions: { queries: { retry: 1, staleTime: 30_000 } } });
 
-// Las pantallas Stitch y los paneles (/scraping, /basedatos) traen su propia
-// navegación; el header público solo se usa en el 404.
-const RUTAS_STITCH = [
-  '/', '/ofertas', '/mapa', '/empresas', '/guias', '/contacto',
-  '/reclamaciones', '/terminos', '/privacidad',
-];
+// Páginas con header propio (Stitch y páginas rediseñadas). El header público
+// solo se usa en el 404.
+const RUTAS_STITCH = ['/guias', '/contacto', '/reclamaciones', '/terminos', '/privacidad'];
+const RUTAS_CON_HEADER_PROPIO = [...RUTAS_STITCH, '/', '/ofertas', '/mapa', '/empresas',
+  '/scraping', '/basedatos'];
 
 function Contenido() {
   const { pathname } = useLocation();
-  const esStitch = RUTAS_STITCH.includes(pathname) || pathname.startsWith('/oferta/');
-  const tieneHeaderPropio = esStitch || pathname === '/scraping' || pathname === '/basedatos';
+  const esStitch = RUTAS_STITCH.includes(pathname);
+  const tieneHeaderPropio = RUTAS_CON_HEADER_PROPIO.includes(pathname) || pathname.startsWith('/oferta/');
   return (
     <>
       {!tieneHeaderPropio && <PublicHeader />}
       <Routes>
         <Route path="/"             element={<HomeRedesign />} />
-        <Route path="/ofertas"      element={<OfertasStitch />} />
-        <Route path="/oferta/:id"   element={<DetalleStitch />} />
-        <Route path="/mapa"         element={<MapaStitch />} />
-        <Route path="/empresas"     element={<EmpresasStitch />} />
+        <Route path="/ofertas"      element={<OfertasReal />} />
+        <Route path="/oferta/:id"   element={<DetalleReal />} />
+        <Route path="/mapa"         element={<MapaReal />} />
+        <Route path="/empresas"     element={<EmpresasReal />} />
         <Route path="/guias"        element={<GuiasStitch />} />
         <Route path="/scraping"     element={<ScrapingStitch />} />
         <Route path="/basedatos"    element={<DataBaseStitch />} />

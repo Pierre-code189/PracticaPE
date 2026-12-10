@@ -1,0 +1,41 @@
+pierre@vmi3637994:~$ ls /etc/nginx/sites-enabled/ && sudo nginx -t
+00-default-deny
+altoq-webterm
+focusquest
+live-webterm
+monitor
+practicape
+s1
+s1-ssl
+s10
+s10-ssl
+s2
+s2-ssl
+s3
+s3-ssl
+s4
+s4-ssl
+s5
+s5-ssl
+s6
+s6-ssl
+s7
+s7-ssl
+s8
+s8-ssl
+s9
+s9-ssl
+villamascota
+vpa
+vpsmon
+2026/12/09 23:25:36 [warn] 1745265#1745265: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/s1-ssl:3
+2026/12/09 23:25:36 [warn] 1745265#1745265: protocol options redefined for 0.0.0.0:443 in /etc/nginx/sites-enabled/vpa:9
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+pierre@vmi3637994:~$ grep -E 'server_name|proxy_pass|ssl_certificate' /etc/nginx/sites-enabled/practicape*
+    server_name practicape.apioai.online www.practicape.apioai.online;
+    return 301 https://$server_name$request_uri;
+    server_name practicape.apioai.online www.practicape.apioai.online;
+    ssl_certificate /etc/letsencrypt/live/practicape.apioai.online/fullchain.pem; # managed by Certbot
+    ssl_certificate_key /etc/letsencrypt/live/practicape.apioai.online/privkey.pem; # managed by Certbot
+        proxy_pass http://127.0.0.1:8002;

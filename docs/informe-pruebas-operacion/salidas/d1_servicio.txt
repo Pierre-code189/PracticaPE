@@ -1,0 +1,13 @@
+pierre@vmi3637994:~$ systemctl status practicape --no-pager -l | head -12
+● practicape.service - PrácticaPE - Empleo local para practicantes en Piura
+     Loaded: loaded (/etc/systemd/system/practicape.service; enabled; preset: enabled)
+     Active: active (running) since Wed 2026-12-09 06:57:13 -05; 16h ago
+   Main PID: 1283559 (uvicorn)
+      Tasks: 2 (limit: 28792)
+     Memory: 73.0M (peak: 88.8M)
+        CPU: 4min 14.574s
+     CGroup: /system.slice/practicape.service
+             └─1283559 /root/proyectos/practicape/backend/.venv/bin/python3.14 /root/proyectos/practicape/backend/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8002
+
+Dec 09 18:03:38 vmi3637994 uvicorn[1283559]: INFO:     66.132.195.103:0 - "GET /favicon.ico HTTP/1.1" 200 OK
+Dec 09 18:03:41 vmi3637994 uvicorn[1283559]: INFO:     66.132.195.103:0 - "GET /assets/index-Dy9dcPYA.js HTTP/1.1" 200 OK

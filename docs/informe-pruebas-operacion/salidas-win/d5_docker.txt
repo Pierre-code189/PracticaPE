@@ -1,0 +1,8 @@
+C:\Users\Pierre> ssh root@5.189.144.152
+root@vmi3637994:~# docker ps
+CONTAINER ID   IMAGE                        COMMAND                  CREATED       STATUS                PORTS                                NAMES
+2d953cdd4d39   nginx:1.27-alpine            "/docker-entrypoint.…"   2 days ago    Up 2 days             127.0.0.1:8081->80/tcp               practicape-stitch-disenos
+6a87ce361632   practicape:stitch-demo       "/app/scripts/entryp…"   2 days ago    Up 2 days (healthy)   127.0.0.1:8080->8000/tcp             practicape-stitch-web
+f81b97bb6d0f   panel-host-panel-web         "python3 server.py"      2 weeks ago   Up 2 weeks            127.0.0.1:8030->8030/tcp, 9120/tcp   panel-host-panel-web-1
+1ec120d8a82e   panel-host-panel-collector   "python3 collector.py"   2 weeks ago   Up 2 weeks                                                 panel-host-panel-collector-1
+root@vmi3637994:~# exit

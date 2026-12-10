@@ -1,0 +1,6 @@
+C:\Users\Pierre> curl -s -w "\nHTTP: %{http_code}\n" https://practicape.apioai.online/health
+{"status":"ok","app":"PrácticaPE"}
+HTTP: 200
+
+C:\Users\Pierre> curl -s -o NUL -w "HTTP: %{http_code}\n" https://practicape.apioai.online
+HTTP: 200

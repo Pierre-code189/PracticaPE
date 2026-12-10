@@ -1,0 +1,13 @@
+Caso 8
+C:\Users\Pierre> curl -s -X POST -H "Content-Type: application/json" -d true http://127.0.0.1:8010/health
+{"detail":"Method Not Allowed"}
+HTTP: 405
+C:\Users\Pierre> curl -s http://127.0.0.1:8010/jobs?district=Castilla&limit=2
+{"total":4,"items":[{"id":46,"title":"Practicante de Márketing — LA ESTACION MAR Y BRASAS (Castilla, Piura)","description":"Practicante de Márketing — LA ESTACION MAR Y BRASAS (Castilla, Piura)\nRestaurante piurano espec [...]
+HTTP: 200
+C:\Users\Pierre> curl -s http://127.0.0.1:8010/jobs/10
+{"id":10,"title":"Practicante de Gestión y Desarrollo Humano - Piura - PROMART","description":"Practicante de Gestión y Desarrollo Humano - Piura - PROMART\nConvocatoria para Practicante de Gestión y Desarrollo Humano -  [...]
+HTTP: 200
+C:\Users\Pierre> curl -s -X POST -H "Content-Type: application/json" -d "{\"email\": \"\", \"role\": \"candidate\", \"name\": \"QA Laptop\"}" http://127.0.0.1:8010/auth/request-otp
+{"detail":[{"type":"value_error","loc":["body","email"],"msg":"value is not a valid email address: An email address must have an @-sign.","input":"","ctx":{"reason":"An email address must have an @-sign."}}]}
+HTTP: 422

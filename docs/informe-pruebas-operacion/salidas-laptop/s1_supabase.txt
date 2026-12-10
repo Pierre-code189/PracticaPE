@@ -1,0 +1,3 @@
+C:\Users\Pierre\Escritorio\proyectos\PracticaPE\backend> set PRACTICAPE_DB=postgresql://postgres:[CONTRASEÑA]@db.pgsrvkzgpbzsivpnrhfa.supabase.co:5432/postgres
+C:\Users\Pierre\Escritorio\proyectos\PracticaPE\backend> echo La base de datos del sistema ahora esta en la nube (Supabase)
+La base de datos del sistema ahora esta en la nube (Supabase)

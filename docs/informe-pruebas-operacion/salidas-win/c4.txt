@@ -1,0 +1,23 @@
+C:\Users\Pierre> curl -s https://practicape.apioai.online | more
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PrácticaPE — Empleos y prácticas en Piura</title>
+    <!-- Leaflet para 
+[se recorta la vista de la página]
+
+C:\Users\Pierre> curl -s -w "\nHTTP: %{http_code}\n" "https://practicape.apioai.online/jobs?limit=2"
+{"total":83,"items":[{"id":89,"title":"Asistente de almacén / Piura","description":"Asistente de almacén / Piura\nSe precisa Urgente\r\n                \r\n        \r\n    \r\n        \r\n            Asistent [...]
+
+C:\Users\Pierre> curl -s -w "\nHTTP: %{http_code}\n" https://practicape.apioai.online/jobs/999999
+{"detail":"Oferta no encontrada"}
+HTTP: 404
+
+C:\Users\Pierre> ssh root@5.189.144.152
+root@vmi3637994:~# curl -s -X POST -w '\nHTTP: %{http_code}\n' -H 'Content-Type: application/json' -d '{"email":""}' http://127.0.0.1:8080/auth/request-otp
+{"detail":[{"type":"value_error","loc":["body","email"],"msg":"value is not a valid email address: An email address must have an @-sign.","input":"","ctx":{"reason":"An email address must have an @-sign."}}]}
+HTTP: 422
+root@vmi3637994:~# exit

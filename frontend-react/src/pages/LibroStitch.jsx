@@ -1,49 +1,12 @@
 // Migrado desde .stitch/designs/ — componente LibroStitch
+import { Encabezado, Pie } from '../components/ui.jsx';
 export default function LibroStitch(){
   return (
     <div className="stitch-root">
 
 
   {/* BARRA SUPERIOR FIJA 64px */}
-  <header className="sticky top-0 z-50 h-16 w-full bg-white dark:bg-[#12201B] border-b border-[#E3E0D5] dark:border-[#243833] transition-colors duration-200">
-    <div className="max-w-[1200px] mx-auto h-full px-6 flex items-center justify-between">
-      {/* Logo PrácticaPE */}
-      <span className="flex items-center gap-2.5 text-decoration-none group">
-        <div className="w-9 h-9 rounded-xl bg-[#0E7C66] dark:bg-[#4FC3A7] flex items-center justify-center text-white dark:text-[#0B1512] font-display font-extrabold text-lg shadow-sm">
-          P
-        </div>
-        <div className="flex items-center">
-          <span className="font-display font-extrabold text-xl tracking-tight text-[#14201B] dark:text-[#EAF4EF]">Práctica</span>
-          <span className="font-display font-extrabold text-xl tracking-tight text-[#0E7C66] dark:text-[#4FC3A7]">PE</span>
-        </div>
-        <span className="hidden sm:inline-block ml-2 px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase rounded-full bg-[#D7F0E7] text-[#0A5C4D] dark:bg-[#14382F] dark:text-[#4FC3A7]">
-          Región Grau
-        </span>
-      </span>
-
-      {/* Controles a la derecha: Navegación breve + Modo oscuro */}
-      <div className="flex items-center gap-4">
-        <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-[#5A6B63] dark:text-[#9DB3AA]">
-          <a href="/ofertas" className="hover:text-[#0E7C66] dark:hover:text-[#4FC3A7] transition-colors">Ofertas</a>
-          <a href="/empresas" className="hover:text-[#0E7C66] dark:hover:text-[#4FC3A7] transition-colors">Empresas</a>
-          <span className="hover:text-[#0E7C66] dark:hover:text-[#4FC3A7] transition-colors">Convenios</span>
-          <span className="text-[#0E7C66] dark:text-[#4FC3A7] font-semibold">Atención al ciudadano</span>
-        </nav>
-
-        {/* Conmutador Sol/Luna inline SVG */}
-        <span id="themeToggleBtn" aria-label="Cambiar tema visual" className="p-2 rounded-xl text-[#5A6B63] dark:text-[#9DB3AA] hover:bg-[#F1EFE6] dark:hover:bg-[#1A2E27] border border-[#E3E0D5] dark:border-[#243833] transition-all">
-          {/* Icono Sol (visible en modo oscuro) */}
-          <svg className="hidden dark:block w-5 h-5 text-[#F2B85C]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" />
-          </svg>
-          {/* Icono Luna (visible en modo claro) */}
-          <svg className="block dark:hidden w-5 h-5 text-[#5A6B63]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" />
-          </svg>
-        </span>
-      </div>
-    </div>
-  </header>
+  <Encabezado activo="/reclamaciones" />
 
   {/* CONTENEDOR PRINCIPAL 1200px */}
   <main className="max-w-[1200px] w-full mx-auto px-6 py-8 flex-1">
@@ -477,80 +440,7 @@ export default function LibroStitch(){
   </main>
 
   {/* PIE DE PÁGINA OSCURO CON COLUMNAS */}
-  <footer className="mt-20 bg-[#0B1512] text-[#EAF4EF] border-t border-[#243833] pt-14 pb-10">
-    <div className="max-w-[1200px] mx-auto px-6">
-      
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-[#243833]">
-        
-        {/* Columna 1: Marca & Propósito */}
-        <div className="space-y-3">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-xl bg-[#0E7C66] flex items-center justify-center text-white font-display font-extrabold text-base">
-              P
-            </div>
-            <span className="font-display font-extrabold text-lg text-white">Práctica<span className="text-[#4FC3A7]">PE</span></span>
-          </div>
-          <p className="text-xs text-[#9DB3AA] leading-relaxed">
-            Plataforma oficial de articulación para prácticas preprofesionales, convenios formativos y primer empleo en el departamento de Piura.
-          </p>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#14382F] text-[#4FC3A7] text-[10px] font-bold tracking-wider uppercase">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#4FC3A7]"></span>
-            Región Grau • Perú
-          </div>
-        </div>
-
-        {/* Columna 2: Legal y Cumplimiento */}
-        <div>
-          <h4 className="font-display font-bold text-xs uppercase tracking-wider text-white mb-4">
-            Legal y Cumplimiento
-          </h4>
-          <ul className="space-y-2.5 text-xs text-[#9DB3AA]">
-            <li><a href="/terminos" className="hover:text-white transition-colors">Términos y Condiciones</a></li>
-            <li><a href="/privacidad" className="hover:text-white transition-colors">Política de Privacidad</a></li>
-            <li><a href="/reclamaciones" className="text-[#4FC3A7] font-semibold flex items-center gap-1.5">
-              <span>Libro de Reclamaciones</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-[#4FC3A7]"></span>
-            </a></li>
-            <li><span className="hover:text-white transition-colors">Convenios Formativos</span></li>
-          </ul>
-        </div>
-
-        {/* Columna 3: Para Candidatos */}
-        <div>
-          <h4 className="font-display font-bold text-xs uppercase tracking-wider text-white mb-4">
-            Para Candidatos
-          </h4>
-          <ul className="space-y-2.5 text-xs text-[#9DB3AA]">
-            <li><span className="hover:text-white transition-colors">Bolsa de Prácticas</span></li>
-            <li><span className="hover:text-white transition-colors">Convenios Preprofesionales</span></li>
-            <li><span className="hover:text-white transition-colors">Subvención y Seguro FOLA</span></li>
-            <li><span className="hover:text-white transition-colors">Preguntas Frecuentes</span></li>
-          </ul>
-        </div>
-
-        {/* Columna 4: Para Empleadores */}
-        <div>
-          <h4 className="font-display font-bold text-xs uppercase tracking-wider text-white mb-4">
-            Para Empleadores
-          </h4>
-          <ul className="space-y-2.5 text-xs text-[#9DB3AA]">
-            
-            <li><span className="hover:text-white transition-colors">Validación de Centros de Estudio</span></li>
-            <li><span className="hover:text-white transition-colors">Convenios con Universidades</span></li>
-            <li><span className="hover:text-white transition-colors">Mesa de Ayuda Regional</span></li>
-          </ul>
-        </div>
-
-      </div>
-
-      {/* Línea final: Sin año inventado */}
-      <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#9DB3AA]">
-        <p>PrácticaPE — Todos los derechos reservados</p>
-        <p className="text-[11px] text-[#5A6B63]">Atención al usuario y protección al consumidor en la Región Grau</p>
-      </div>
-
-    </div>
-  </footer>
+  <Pie />
 
   {/* Interacciones: Selector de modo oscuro & estado de envío simulado */}
   

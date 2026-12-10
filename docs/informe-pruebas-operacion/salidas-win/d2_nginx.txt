@@ -1,0 +1,12 @@
+C:\Users\Pierre> ssh root@5.189.144.152
+root@vmi3637994:~# nginx -t 2>&1 | tail -2
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+root@vmi3637994:~# grep -E "server_name|proxy_pass|ssl_certificate" /etc/nginx/sites-enabled/practicape*
+    server_name practicape.apioai.online www.practicape.apioai.online;
+    return 301 https://$server_name$request_uri;
+    server_name practicape.apioai.online www.practicape.apioai.online;
+    ssl_certificate /etc/letsencrypt/live/practicape.apioai.online/fullchain.pem; # managed by Certbot
+    ssl_certificate_key /etc/letsencrypt/live/practicape.apioai.online/privkey.pem; # managed by Certbot
+        proxy_pass http://127.0.0.1:8002;
+root@vmi3637994:~# exit

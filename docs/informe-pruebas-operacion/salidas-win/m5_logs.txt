@@ -1,0 +1,9 @@
+C:\Users\Pierre> ssh root@5.189.144.152
+root@vmi3637994:~# journalctl -u practicape -n 6 --no-pager
+Dec 09 23:38:17 vmi3637994 uvicorn[1283559]: INFO:     5.189.144.152:0 - "GET /jobs/89 HTTP/1.1" 200 OK
+Dec 09 23:38:17 vmi3637994 uvicorn[1283559]: INFO:     5.189.144.152:0 - "POST /health HTTP/1.1" 405 Method Not Allowed
+Dec 09 23:38:17 vmi3637994 uvicorn[1283559]: INFO:     5.189.144.152:0 - "GET /jobs?limit=500 HTTP/1.1" 422 Unprocessable Content
+Dec 09 23:38:17 vmi3637994 uvicorn[1283559]: INFO:     5.189.144.152:0 - "GET /jobs/999999 HTTP/1.1" 404 Not Found
+Dec 09 23:38:17 vmi3637994 uvicorn[1283559]: INFO:     5.189.144.152:0 - "GET /health HTTP/1.1" 200 OK
+Dec 09 23:38:17 vmi3637994 uvicorn[1283559]: INFO:     5.189.144.152:0 - "GET / HTTP/1.1" 200 OK
+root@vmi3637994:~# exit

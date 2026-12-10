@@ -1,0 +1,2 @@
+C:\Users\Pierre\Escritorio\proyectos\PracticaPE\backend> python scripts\seed.py --publish
+seed ok: 6 candidatos, 5 empresas, 10 ofertas

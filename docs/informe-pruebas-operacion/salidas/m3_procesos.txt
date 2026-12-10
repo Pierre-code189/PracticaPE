@@ -1,0 +1,9 @@
+pierre@vmi3637994:~$ ps -eo pid,user,%cpu,%mem,comm --sort=-%mem | head -8
+    PID USER     %CPU %MEM COMMAND
+1726977 root     15.4  2.3 chrome
+1283913 root      7.4  2.2 hermes
+1724430 root      5.9  2.1 MainThread
+1726749 root     13.7  1.4 chrome
+1726905 root     19.5  1.2 gnome-shell
+1724442 root      3.3  1.2 MainThread
+1727103 root      4.2  1.2 chrome

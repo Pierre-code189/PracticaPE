@@ -1,0 +1,9 @@
+pierre@vmi3637994:~/pruebas$ # CASO 9 — P1=método POST no permitido · P2=limit=500 fuera de rango · P3=id inexistente · P4=email válido
+$ curl -s -w " [HTTP %{http_code}]" -X POST http://127.0.0.1:8002/health
+{"detail":"Method Not Allowed"} [HTTP 405]
+$ curl -s -w " [HTTP %{http_code}]" "http://127.0.0.1:8002/jobs?limit=500"
+{"detail":[{"type":"less_than_equal","loc":["query","limit"],"msg":"Input should be less than or equal to 100","input":"500","ctx":{"le":100}}]} [HTTP 422]
+$ curl -s -w " [HTTP %{http_code}]" http://127.0.0.1:8002/jobs/999999
+{"detail":"Oferta no encontrada"} [HTTP 404]
+$ curl -s -X POST http://127.0.0.1:8080/auth/request-otp -H "Content-Type: application/json" -d "{\"email\":\"qa.matriz9@practicape-test.pe\",\"role\":\"candidate\",\"name\":\"QA Matriz 9\"}"
+{"ok":true,"email":"qa.matriz9@practicape-test.pe","user_id":22,"channel":"none","message":"El servidor no pudo enviar el código","dev_code":"740444"}  [HTTP 200]

@@ -1,0 +1,16 @@
+C:\Users\Pierre> curl -s -w "\nHTTP: %{http_code}\n" https://practicape.apioai.online/health
+{"status":"ok","app":"PrácticaPE"}
+HTTP: 200
+
+C:\Users\Pierre> curl -s -w "\nHTTP: %{http_code}\n" "https://practicape.apioai.online/jobs?district=Castilla&limit=2"
+{"total":4,"items":[{"id":46,"title":"Practicante de Márketing — LA ESTACION MAR Y BRASAS (Castilla, Piura)","description":"Practicante de Márketing — LA ESTACION MAR Y BRASAS (Castilla, Piura)\nRestauran [...]
+
+C:\Users\Pierre> curl -s -w "\nHTTP: %{http_code}\n" https://practicape.apioai.online/jobs/999999
+{"detail":"Oferta no encontrada"}
+HTTP: 404
+
+C:\Users\Pierre> ssh root@5.189.144.152
+root@vmi3637994:~# curl -s -X POST -w '\nHTTP: %{http_code}\n' -H 'Content-Type: application/json' -d '{"email":"no-es-un-correo"}' http://127.0.0.1:8080/auth/request-otp
+{"detail":[{"type":"value_error","loc":["body","email"],"msg":"value is not a valid email address: An email address must have an @-sign.","input":"no-es-un-correo","ctx":{"reason":"An email address must have an @-sign."}}]}
+HTTP: 422
+root@vmi3637994:~# exit

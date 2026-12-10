@@ -1,0 +1,6 @@
+C:\Users\Pierre> curl -s "http://127.0.0.1:8010/jobs?limit=1" | findstr total
+{"total":83,
+C:\Users\Pierre> curl -s "http://127.0.0.1:8010/jobs?district=Castilla&limit=1" | findstr total
+{"total":4,
+C:\Users\Pierre> curl -s http://127.0.0.1:8010/jobs/districts
+{"districts":["Veintisseis de Octubre","Cura Mori","El Tallan","Huarmaca","La Arena","La Union","Catacaos","Tambogrande","Las Lomas","Bellavista","Marcavelica","Querecotillo","Ignacio Escudero","Salit [...]

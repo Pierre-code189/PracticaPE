@@ -1,0 +1,9 @@
+pierre@vmi3637994:~/pruebas$ # CASO 5 — P1=público · P2=distrito=Castilla · P3=id no numérico · P4=email válido
+$ curl -s https://practicape.apioai.online/health
+{"status":"ok","app":"PrácticaPE"}  [HTTP 200]
+$ curl -s "http://127.0.0.1:8002/jobs?district=Castilla&limit=3" | head -c 160
+{"total":4,"items":[{"id":46,"title":"Practicante de Márketing — LA ESTACION MAR Y BRASAS (Castilla, Piura)","description":"Practicante de Márketing — LA ...  [HTTP 200]
+$ curl -s -w " [HTTP %{http_code}]" http://127.0.0.1:8002/jobs/abc
+{"detail":[{"type":"int_parsing","loc":["path","job_id"],"msg":"Input should be a valid integer, unable to parse string as an integer","input":"abc"}]} [HTTP 422]
+$ curl -s -X POST http://127.0.0.1:8080/auth/request-otp -H "Content-Type: application/json" -d "{\"email\":\"qa.matriz5@practicape-test.pe\",\"role\":\"candidate\",\"name\":\"QA Matriz 5\"}"
+{"ok":true,"email":"qa.matriz5@practicape-test.pe","user_id":21,"channel":"none","message":"El servidor no pudo enviar el código","dev_code":"811926"}  [HTTP 200]

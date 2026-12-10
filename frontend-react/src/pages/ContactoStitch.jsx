@@ -1,9 +1,34 @@
 // Migrado desde .stitch/designs/ — componente ContactoStitch
-import PublicHeader from '../components/PublicHeader';
+import { useState } from 'react';
+import { Encabezado, Pie } from '../components/ui.jsx';
 export default function ContactoStitch(){
+  const [estado, setEstado] = useState(''); // '' | 'enviando' | 'ok' | 'error:<msg>'
+  const enviar = async (e) => {
+    e.preventDefault();
+    const f = e.target;
+    setEstado('enviando');
+    try {
+      const res = await fetch('/intake', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: f.fullname.value,
+          email: f.email.value,
+          phone: f.phone.value,
+          message: `[${f.subject.value}] ${f.message.value}`,
+          type: f.query_type.value || 'contact',
+        }),
+      });
+      if (res.ok) { setEstado('ok'); f.reset(); }
+      else {
+        const d = await res.json().catch(() => ({}));
+        setEstado('error:' + (d.detail || 'No se pudo enviar. Intenta de nuevo.'));
+      }
+    } catch { setEstado('error:Sin conexión. Intenta de nuevo.'); }
+  };
   return (
     <div className="stitch-root">
-<PublicHeader /><main className="w-full pt-16 min-h-screen bg-background-light"><div className="flex flex-col w-full">
+<Encabezado activo="/contacto" /><main className="w-full pt-16 min-h-screen bg-background-light"><div className="flex flex-col w-full">
 {/* Decorative Ambient Underlay */}
 <div className="relative w-full max-w-[1200px] mx-auto px-margin">
 <div className="absolute -top-12 right-10 w-96 h-96 bg-primary-container-light/35 rounded-full blur-3xl pointer-events-none -z-10"></div>
@@ -44,10 +69,10 @@ export default function ContactoStitch(){
 </div>
 <div>
 <h2 className="font-headline-s text-headline-s text-on-surface">Envíanos tu consulta</h2>
-<p className="font-body-m text-body-m text-on-surface-variant">Completa el formulario y te asignaremos un especialista de la sede Piura.</p>
+<p className="font-body-m text-body-m text-on-surface-variant">Completa el formulario y te responderemos a tu correo.</p>
 </div>
 </div>
-<form className="flex flex-col gap-space-md" id="contact-form">
+<form className="flex flex-col gap-space-md" id="contact-form" onSubmit={enviar}>
 {/* Selector: Tipo de consulta (Chips interactivos) */}
 <div>
 <label className="block font-headline-s text-body-s text-on-surface font-semibold mb-space-xs">
@@ -141,11 +166,23 @@ export default function ContactoStitch(){
 <span id="btn-text">Enviar mensaje</span>
 </button>
 </div>
-{/* Feedback message container (hidden by default) */}
-<div className="hidden p-3.5 rounded-lg bg-primary-container-light text-primary font-body-m text-body-m items-center gap-2" id="form-feedback">
+{/* Feedback message container — estado real del envío */}
+{estado === 'ok' && (
+<div className="p-3.5 rounded-lg bg-primary-container-light text-primary font-body-m text-body-m flex items-center gap-2" id="form-feedback">
 <span className="material-symbols-outlined text-primary">check_circle</span>
-<span>¡Tu mensaje ha sido enviado! Te responderemos en un plazo máximo de 24 horas hábiles.</span>
+<span>¡Tu mensaje ha sido enviado! Te responderemos a tu correo.</span>
 </div>
+)}
+{estado === 'enviando' && (
+<div className="p-3.5 rounded-lg bg-surface-container-low text-on-surface-variant font-body-m text-body-m" >
+Enviando…
+</div>
+)}
+{estado.startsWith('error:') && (
+<div className="p-3.5 rounded-lg bg-[#FBE9E7] text-[#B3402A] font-body-m text-body-m" >
+{estado.slice(6)}
+</div>
+)}
 {/* Legal & Privacy Note */}
 <p className="font-body-s text-[11px] leading-relaxed text-on-surface-variant pt-2">
             Tus datos están protegidos conforme a la <span className="font-medium text-on-surface">Ley N° 29733</span> de Protección de Datos Personales de Perú. Al enviar aceptas nuestras
@@ -288,7 +325,7 @@ export default function ContactoStitch(){
           ¿Tienes preguntas rápidas?
         </h2>
 <p className="font-body-m text-body-m text-on-surface-variant">
-          Encuentra respuestas inmediatas a las inquietudes más habituales de estudiantes y empleadores en la Región Grau.
+          Encuentra respuestas inmediatas a las inquietudes más habituales de estudiantes y empleadores en Piura.
         </p>
 </div>
 {/* FAQ Accordion (5 items) */}
@@ -374,7 +411,7 @@ export default function ContactoStitch(){
 </div>
 {/* Interactive script for Chips, FAQ, and Form Simulation */}
 
-</div></main><footer className="w-full bg-surface-light border-t border-border-light mt-space-xl"><div className="max-w-[1200px] mx-auto px-margin py-space-xl"><div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-space-xl"><div className="lg:col-span-2 flex flex-col gap-space-sm"><div className="flex items-center gap-space-xs"><span className="font-headline-s text-headline-s text-primary tracking-tight">Práctica<span className="text-accent-light">PE</span></span><span className="px-space-xs py-0.5 bg-primary-container-light text-primary font-label text-label uppercase rounded">PIURA</span></div><p className="font-body-m text-body-m text-on-surface-variant max-w-sm">Plataforma regional que conecta a estudiantes y egresados de universidades e institutos de Piura con las mejores oportunidades laborales y formativas del norte del país.</p><div className="flex items-center gap-space-xs text-on-surface-variant font-body-s text-body-s"><span className="material-symbols-outlined text-[16px] text-primary">location_on</span><span>Piura, Perú — Región Grau</span></div></div><div><h4 className="font-headline-s text-headline-s text-on-surface mb-space-sm">Para Candidatos</h4><ul className="flex flex-col gap-space-xs font-body-m text-body-m text-on-surface-variant"><li><a className="hover:text-primary transition-colors" data-path="ofertas" href="/ofertas">Prácticas Preprofesionales</a></li><li><span className="hover:text-primary transition-colors" data-path="ofertas-pro">Prácticas Profesionales</span></li><li><a className="hover:text-primary transition-colors" data-path="empresas" href="/empresas">Directorio de Empresas</a></li><li><span className="hover:text-primary transition-colors" data-path="guia-cv">Consejos de Postulación</span></li></ul></div><div><h4 className="font-headline-s text-headline-s text-on-surface mb-space-sm">Para Empleadores</h4><ul className="flex flex-col gap-space-xs font-body-m text-body-m text-on-surface-variant"><li><span className="hover:text-primary transition-colors" data-path="planes">Convenios Universitarios</span></li><li><span className="hover:text-primary transition-colors" data-path="portal-empresas">Panel de Reclutamiento</span></li><li><a className="hover:text-primary transition-colors" data-path="contacto" href="/contacto">Soporte Institucional</a></li></ul></div><div><h4 className="font-headline-s text-headline-s text-on-surface mb-space-sm">Legal y Cumplimiento</h4><ul className="flex flex-col gap-space-xs font-body-m text-body-m text-on-surface-variant"><li><a className="hover:text-primary transition-colors" data-path="terminos-condiciones" href="/terminos">Términos y Condiciones</a></li><li><a className="hover:text-primary transition-colors" data-path="politica-privacidad" href="/privacidad">Política de Privacidad</a></li><li><a className="hover:text-primary transition-colors flex items-center gap-space-xs" data-path="libro-reclamaciones" href="/reclamaciones"><span className="material-symbols-outlined text-[16px] text-accent-light">menu_book</span>Libro de Reclamaciones</a></li><li><span className="hover:text-primary transition-colors" data-path="ley-modalidades">Ley N° 28518 (Perú)</span></li></ul></div></div><div className="border-t border-border-light mt-space-xl pt-space-md flex flex-col sm:flex-row items-center justify-between gap-space-sm text-on-surface-variant font-body-s text-body-s"><div>© 2025 PrácticaPE. Plataforma de Empleabilidad Juvenil Regional.</div><div>Diseñado con calidez costeña para el talento de Piura.</div></div></div></footer>
+</div></main><Pie />
     </div>
   );
 }

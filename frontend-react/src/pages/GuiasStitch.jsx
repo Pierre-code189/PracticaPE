@@ -1,9 +1,9 @@
 // Migrado desde .stitch/designs/ — componente GuiasStitch
-import PublicHeader from '../components/PublicHeader';
+import { Encabezado, Pie } from '../components/ui.jsx';
 export default function GuiasStitch(){
   return (
     <div className="stitch-root">
-<PublicHeader /><main className="w-full pt-16 bg-background flex-1"><div className="flex flex-col w-full">
+<Encabezado activo="/guias" /><main className="w-full pt-16 bg-background flex-1"><div className="flex flex-col w-full">
 {/* Cabecera de Página & Breadcrumb */}
 <section className="w-full relative overflow-hidden bg-surface-container-low py-space-xl">
 <div className="absolute -right-20 -top-20 w-96 h-96 rounded-full bg-primary-container-light opacity-50 blur-3xl pointer-events-none"></div>
@@ -490,7 +490,7 @@ export default function GuiasStitch(){
 </section>
 {/* Script interactivo seguro y liviano para simular estado de envío */}
 
-</div></main><footer className="w-full bg-surface-dark text-ink-dark"><div className="max-w-[1200px] mx-auto px-margin pt-space-xl pb-space-lg"><div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-space-xl mb-space-xl"><div className="lg:col-span-2 space-y-space-md pr-space-md"><div className="flex items-center gap-space-sm"><div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-on-primary"><span className="material-symbols-outlined text-[20px]">work</span></div><span className="font-headline-s text-headline-s text-white tracking-tight">Práctica<span className="text-primary-dark font-extrabold">PE</span></span></div><p className="font-body-m text-body-m text-ink-secondary-dark max-w-sm leading-relaxed">El punto de encuentro digital para prácticas preprofesionales y profesionales en el norte peruano. Conectando talento universitario emergente con empresas formales de Piura y todo el país.</p></div><div><h3 className="font-headline-s text-headline-s text-white mb-space-md">Candidatos</h3><ul className="space-y-space-sm font-body-m text-body-m text-ink-secondary-dark"><li><a className="hover:text-primary-dark transition-colors" data-path="ofertas" href="/ofertas">Ver Ofertas Laborales</a></li><li><a className="hover:text-primary-dark transition-colors" data-path="guias" href="/guias">Guías y Consejos</a></li><li><span className="hover:text-primary-dark transition-colors">Preguntas Frecuentes</span></li><li><span className="hover:text-primary-dark transition-colors">Modelo de CV Estudiantil</span></li></ul></div><div><h3 className="font-headline-s text-headline-s text-white mb-space-md">Empleadores</h3><ul className="space-y-space-sm font-body-m text-body-m text-ink-secondary-dark"><li><a className="hover:text-primary-dark transition-colors" data-path="empresas" href="/empresas">Directorio Empresarial</a></li><li><span className="hover:text-primary-dark transition-colors">Convenios Universitarios</span></li><li><span className="hover:text-primary-dark transition-colors">Planes y Verificación</span></li></ul></div><div><h3 className="font-headline-s text-headline-s text-white mb-space-md">Legal</h3><ul className="space-y-space-sm font-body-m text-body-m text-ink-secondary-dark"><li><a className="hover:text-primary-dark transition-colors" href="/terminos">Términos del Servicio</a></li><li><a className="hover:text-primary-dark transition-colors" href="/privacidad">Política de Privacidad</a></li><li><span className="hover:text-primary-dark transition-colors">Ley de Modalidades Formativas</span></li><li><a className="hover:text-primary-dark transition-colors" href="/reclamaciones">Libro de Reclamaciones</a></li></ul></div></div><div className="border-t border-border-dark pt-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-sm text-center sm:text-left"><p className="font-body-s text-body-s text-ink-secondary-dark">PrácticaPE — Todos los derechos reservados</p><div className="flex items-center gap-space-md font-body-s text-body-s text-ink-secondary-dark"><span>Piura, Perú</span><span>•</span><span>Modalidades Formativas Laborales</span></div></div></div></footer>
+</div></main><Pie />
     </div>
   );
 }

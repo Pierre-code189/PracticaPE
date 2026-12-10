@@ -1,0 +1,15 @@
+C:\Users\Pierre> curl -s -w "\nHTTP: %{http_code}\n" https://practicape.apioai.online/health
+{"status":"ok","app":"PrácticaPE"}
+HTTP: 200
+
+C:\Users\Pierre> curl -s -w "\nHTTP: %{http_code}\n" "https://practicape.apioai.online/jobs?limit=2"
+{"total":83,"items":[{"id":89,"title":"Asistente de almacén / Piura","description":"Asistente de almacén / Piura\nSe precisa Urgente\r\n                \r\n        \r\n    \r\n        \r\n            Asistent [...]
+
+C:\Users\Pierre> curl -s -w "\nHTTP: %{http_code}\n" https://practicape.apioai.online/jobs/89
+{"id":89,"title":"Asistente de almacén / Piura","description":"Asistente de almacén / Piura\nSe precisa Urgente\r\n                \r\n        \r\n    \r\n        \r\n            Asistente de almacén / Piura [...]
+
+C:\Users\Pierre> ssh root@5.189.144.152
+root@vmi3637994:~# curl -s -X POST -w '\nHTTP: %{http_code}\n' -H 'Content-Type: application/json' -d '{"email":"qa.win1@practicape-test.pe","role":"candidate","name":"QA Windows"}' http://127.0.0.1:8080/auth/request-otp
+{"ok":true,"email":"qa.win1@practicape-test.pe","user_id":24,"channel":"none","message":"El servidor no pudo enviar el código","dev_code":"250957"}
+HTTP: 200
+root@vmi3637994:~# exit

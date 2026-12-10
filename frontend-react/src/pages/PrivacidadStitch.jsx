@@ -1,60 +1,12 @@
 // Migrado desde .stitch/designs/ — componente PrivacidadStitch
+import { Encabezado, Pie } from '../components/ui.jsx';
 export default function PrivacidadStitch(){
   return (
     <div className="stitch-root">
 
 
   {/* BARRA SUPERIOR FIJA 64px CON FILETE */}
-  <header className="fixed top-0 left-0 right-0 h-16 bg-[#FFFFFF] dark:bg-[#12201B] border-b border-[#E3E0D5] dark:border-[#243833] z-50 flex items-center transition-colors">
-    <div className="max-w-[1200px] w-full mx-auto px-6 flex items-center justify-between">
-      {/* Logotipo PrácticaPE */}
-      <span className="flex items-center gap-2.5 group">
-        <div className="w-9 h-9 rounded-xl bg-[#0E7C66] text-[#FFFFFF] flex items-center justify-center font-display font-extrabold text-lg shadow-sm">
-          P
-        </div>
-        <div className="flex flex-col">
-          <span className="font-display font-extrabold text-xl text-[#14201B] dark:text-[#EAF4EF] tracking-tight leading-tight">
-            Práctica<span className="text-[#0E7C66] dark:text-[#4FC3A7]">PE</span>
-          </span>
-          <span className="text-[10px] font-semibold text-[#5A6B63] dark:text-[#9DB3AA] uppercase tracking-wider">
-            Piura Conecta
-          </span>
-        </div>
-      </span>
-
-      {/* Navegación y Conmutador de tema */}
-      <div className="flex items-center gap-6">
-        <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-[#5A6B63] dark:text-[#9DB3AA]">
-          <a href="/ofertas" className="hover:text-[#0E7C66] dark:hover:text-[#4FC3A7] transition-colors">Ofertas</a>
-          <a href="/empresas" className="hover:text-[#0E7C66] dark:hover:text-[#4FC3A7] transition-colors">Empresas</a>
-          <span className="hover:text-[#0E7C66] dark:hover:text-[#4FC3A7] transition-colors">Convenios</span>
-          <span className="text-[#0E7C66] dark:text-[#4FC3A7] font-semibold">Legal</span>
-        </nav>
-
-        <div className="h-5 w-[1px] bg-[#E3E0D5] dark:bg-[#243833]"></div>
-
-        {/* Conmutador Sol/Luna Siempre Visible */}
-        <span id="themeToggle" type="button" aria-label="Cambiar modo de luz" className="p-2 rounded-xl border border-[#E3E0D5] dark:border-[#243833] bg-[#FAF9F4] dark:bg-[#1A2E27] text-[#14201B] dark:text-[#EAF4EF] hover:border-[#0E7C66] dark:hover:border-[#4FC3A7] transition-colors">
-          {/* Sol Icono */}
-          <svg id="sunIcon" className="w-5 h-5 hidden dark:block text-[#F2B85C]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-          {/* Luna Icono */}
-          <svg id="moonIcon" className="w-5 h-5 block dark:hidden text-[#5A6B63]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </span>
-      </div>
-    </div>
-  </header>
+  <Encabezado activo="/privacidad" />
 
   {/* CONTENIDO PRINCIPAL */}
   <main className="flex-grow pt-24 pb-16">
@@ -422,85 +374,7 @@ export default function PrivacidadStitch(){
   </main>
 
   {/* PIE DE PÁGINA OSCURO CON COLUMNAS */}
-  <footer className="bg-[#0B1512] text-[#EAF4EF] border-t border-[#243833] pt-14 pb-10 transition-colors">
-    <div className="max-w-[1200px] w-full mx-auto px-6">
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
-        
-        {/* Columna Marca */}
-        <div>
-          <div className="flex items-center gap-2.5 mb-4">
-            <div className="w-8 h-8 rounded-lg bg-[#0E7C66] text-white flex items-center justify-center font-display font-bold text-base">
-              P
-            </div>
-            <span className="font-display font-extrabold text-xl text-[#EAF4EF] tracking-tight">
-              Práctica<span className="text-[#4FC3A7]">PE</span>
-            </span>
-          </div>
-          <p className="text-xs text-[#9DB3AA] leading-relaxed mb-4">
-            Plataforma peruana de inserción y convenios de prácticas preprofesionales y primer empleo en el departamento de Piura y el norte peruano.
-          </p>
-          <div className="flex items-center gap-2 text-xs text-[#4FC3A7]">
-            <span className="w-2 h-2 rounded-full bg-[#4FC3A7]"></span>
-            <span>Entorno formativo confiable</span>
-          </div>
-        </div>
-
-        {/* Columna Legal */}
-        <div>
-          <h4 className="font-display font-bold text-xs uppercase tracking-wider text-[#4FC3A7] mb-4">
-            Legal y Cumplimiento
-          </h4>
-          <ul className="space-y-2.5 text-xs text-[#9DB3AA]">
-            <li><a href="/privacidad" className="text-[#EAF4EF] font-medium hover:text-[#4FC3A7] transition-colors">Política de Privacidad</a></li>
-            <li><a href="/terminos" className="hover:text-[#4FC3A7] transition-colors">Términos y Condiciones</a></li>
-            <li><span className="hover:text-[#4FC3A7] transition-colors">Aviso de Cookies</span></li>
-            <li><span className="hover:text-[#4FC3A7] transition-colors">Convenios Formativos</span></li>
-            <li><a href="/reclamaciones" className="hover:text-[#4FC3A7] transition-colors">Libro de Reclamaciones</a></li>
-          </ul>
-        </div>
-
-        {/* Columna Candidatos */}
-        <div>
-          <h4 className="font-display font-bold text-xs uppercase tracking-wider text-[#4FC3A7] mb-4">
-            Para Candidatos
-          </h4>
-          <ul className="space-y-2.5 text-xs text-[#9DB3AA]">
-            <li><span className="hover:text-[#4FC3A7] transition-colors">Buscar Prácticas</span></li>
-            <li><span className="hover:text-[#4FC3A7] transition-colors">Validación de Estudios</span></li>
-            <li><a href="/guias" className="hover:text-[#4FC3A7] transition-colors">Guías y Derechos Formativos</a></li>
-            <li><span className="hover:text-[#4FC3A7] transition-colors">Estado de Postulaciones</span></li>
-            <li><span className="hover:text-[#4FC3A7] transition-colors">Preguntas Frecuentes</span></li>
-          </ul>
-        </div>
-
-        {/* Columna Empleadores */}
-        <div>
-          <h4 className="font-display font-bold text-xs uppercase tracking-wider text-[#4FC3A7] mb-4">
-            Para Empleadores
-          </h4>
-          <ul className="space-y-2.5 text-xs text-[#9DB3AA]">
-            
-            <li><a href="/empresas" className="hover:text-[#4FC3A7] transition-colors">Directorio Institucional</a></li>
-            <li><span className="hover:text-[#4FC3A7] transition-colors">Convenios con Universidades</span></li>
-            <li><span className="hover:text-[#4FC3A7] transition-colors">Marco de Prácticas en el Perú</span></li>
-            <li><a href="/contacto" className="hover:text-[#4FC3A7] transition-colors">Contacto Corporativo</a></li>
-          </ul>
-        </div>
-
-      </div>
-
-      {/* Línea final: "PrácticaPE — Todos los derechos reservados", sin año inventado */}
-      <div className="pt-8 border-t border-[#243833] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#9DB3AA]">
-        <div>
-          PrácticaPE — Todos los derechos reservados
-        </div>
-        <div className="flex items-center gap-6">
-          <span>Piura, Perú</span>
-          <span>Ecosistema de Empleabilidad Regional</span>
-        </div>
-      </div>
-    </div>
-  </footer>
+  <Pie />
 
   {/* SCRIPT PARA INTERACTIVIDAD: CONMUTADOR DE TEMA Y SCROLLSPY */}
   

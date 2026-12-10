@@ -1,0 +1,4 @@
+C:\Users\Pierre> cd Escritorio\proyectos
+C:\Users\Pierre\Escritorio\proyectos> git clone https://github.com/Pierre-code189/PracticaPE.git
+Cloning into 'PracticaPE'...
+C:\Users\Pierre\Escritorio\proyectos> cd PracticaPE\backend

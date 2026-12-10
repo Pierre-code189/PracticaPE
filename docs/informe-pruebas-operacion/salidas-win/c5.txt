@@ -1,0 +1,23 @@
+C:\Users\Pierre> curl -s https://practicape.apioai.online | more
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PrácticaPE — Empleos y prácticas en Piura</title>
+    <!-- Leaflet para 
+[se recorta la vista de la página]
+
+C:\Users\Pierre> curl -s -w "\nHTTP: %{http_code}\n" "https://practicape.apioai.online/jobs?district=Castilla&limit=2"
+{"total":4,"items":[{"id":46,"title":"Practicante de Márketing — LA ESTACION MAR Y BRASAS (Castilla, Piura)","description":"Practicante de Márketing — LA ESTACION MAR Y BRASAS (Castilla, Piura)\nRestauran [...]
+
+C:\Users\Pierre> curl -s -w "\nHTTP: %{http_code}\n" https://practicape.apioai.online/jobs/abc
+{"detail":[{"type":"int_parsing","loc":["path","job_id"],"msg":"Input should be a valid integer, unable to parse string as an integer","input":"abc"}]}
+HTTP: 422
+
+C:\Users\Pierre> ssh root@5.189.144.152
+root@vmi3637994:~# curl -s -X POST -w '\nHTTP: %{http_code}\n' -H 'Content-Type: application/json' -d '{"email":"qa.win5@practicape-test.pe","role":"candidate","name":"QA Windows"}' http://127.0.0.1:8080/auth/request-otp
+{"ok":true,"email":"qa.win5@practicape-test.pe","user_id":25,"channel":"none","message":"El servidor no pudo enviar el código","dev_code":"431700"}
+HTTP: 200
+root@vmi3637994:~# exit
