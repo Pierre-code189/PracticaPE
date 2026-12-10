@@ -1,4 +1,6 @@
 """Formularios públicos: contacto / intake de empresas."""
+import logging
+
 from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, EmailStr
 from sqlalchemy.orm import Session
@@ -7,6 +9,9 @@ from ..core.database import get_db
 from ..core.limiter import limiter
 from ..models import Lead
 from ..routers.deps import client_ip
+from ..services.mailer import notificar_lead
+
+log = logging.getLogger(__name__)
 
 router = APIRouter(tags=["public"])
 
@@ -38,4 +43,7 @@ def intake(body: IntakeIn, request: Request, db: Session = Depends(get_db)):
     )
     db.add(lead)
     db.commit()
+    canal = notificar_lead(lead)
+    if canal == "none":
+        log.warning("mensaje %s guardado pero sin aviso por correo", lead.id)
     return {"ok": True, "lead_id": lead.id}

@@ -53,6 +53,7 @@ class Settings(BaseSettings):
     smtp_tls: bool = os.getenv("SMTP_TLS", "1") == "1"
     gmail_token_path: str = os.getenv("GMAIL_TOKEN_PATH", "")
     gmail_from: str = os.getenv("GMAIL_FROM", "")
+    lead_notify_email: str = os.getenv("LEAD_NOTIFY_EMAIL", "giancordova9@gmail.com")
 
     cors_origins: str = os.getenv(
         "CORS_ORIGINS",

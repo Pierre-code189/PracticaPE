@@ -9,7 +9,7 @@ export default function PrivacidadStitch(){
   <Encabezado activo="/privacidad" />
 
   {/* CONTENIDO PRINCIPAL */}
-  <main className="flex-grow pt-24 pb-16">
+  <main className="flex-grow pt-12 pb-16">
     <div className="max-w-[1200px] w-full mx-auto px-6">
 
       {/* MIGAS DE PAN */}
@@ -26,7 +26,7 @@ export default function PrivacidadStitch(){
         <div className="inline-block text-[11px] font-bold tracking-[0.06em] text-[#0E7C66] dark:text-[#4FC3A7] uppercase bg-[#D7F0E7] dark:bg-[#14382F] px-3 py-1 rounded-full mb-3">
           LEGAL
         </div>
-        <h1 className="display-title text-[#14201B] dark:text-[#EAF4EF] mb-3">
+        <h1 className="text-3xl md:text-[2.5rem] leading-tight font-bold tracking-tight text-[#14201B] dark:text-[#EAF4EF] mb-3">
           Política de Privacidad
         </h1>
         <p className="text-base text-[#5A6B63] dark:text-[#9DB3AA] max-w-[720px] mb-6 font-normal">
@@ -42,7 +42,7 @@ export default function PrivacidadStitch(){
           <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#FAF9F4] dark:bg-[#1A2E27] text-[#5A6B63] dark:text-[#9DB3AA] border border-[#E3E0D5] dark:border-[#243833]">
             Candidatos y empleadores
           </span>
-          <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#FBEBCB] text-[#8C580F] dark:bg-[#1A2E27] dark:text-[#F2B85C] border border-[#E8A13A]/20">
+          <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#FAF9F4] text-[#5A6B63] dark:bg-[#1A2E27] dark:text-[#9DB3AA] border border-[#E3E0D5] dark:border-[#243833]">
             Perú
           </span>
         </div>
@@ -59,7 +59,7 @@ export default function PrivacidadStitch(){
             </h3>
             <nav id="tableOfContents" className="flex flex-col space-y-1 text-sm">
               <a href="#seccion-1" className="nav-toc-link py-2 px-3 rounded-lg border-l-2 border-transparent text-[#5A6B63] dark:text-[#9DB3AA] hover:text-[#0E7C66] dark:hover:text-[#4FC3A7] hover:bg-[#FAF9F4] dark:hover:bg-[#1A2E27] transition-all">
-                Responsable del tratamiento
+                Responsable del tratamiento de datos
               </a>
               <a href="#seccion-2" className="nav-toc-link py-2 px-3 rounded-lg border-l-2 border-transparent text-[#5A6B63] dark:text-[#9DB3AA] hover:text-[#0E7C66] dark:hover:text-[#4FC3A7] hover:bg-[#FAF9F4] dark:hover:bg-[#1A2E27] transition-all">
                 Datos personales recopilados
