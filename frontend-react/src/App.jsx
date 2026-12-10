@@ -5,6 +5,7 @@ import StitchInteractions from './components/StitchInteractions';
 
 // Pantallas migradas desde .stitch/designs/ — diseño oficial de Stitch en React.
 import HomeStitch from './pages/HomeStitch';
+import HomeRedesign from './pages/HomeRedesign';
 import OfertasStitch from './pages/OfertasStitch';
 import DetalleStitch from './pages/DetalleStitch';
 import MapaStitch from './pages/MapaStitch';
@@ -38,7 +39,7 @@ function Contenido() {
     <>
       {!tieneHeaderPropio && <PublicHeader />}
       <Routes>
-        <Route path="/"             element={<HomeStitch />} />
+        <Route path="/"             element={<HomeRedesign />} />
         <Route path="/ofertas"      element={<OfertasStitch />} />
         <Route path="/oferta/:id"   element={<DetalleStitch />} />
         <Route path="/mapa"         element={<MapaStitch />} />
@@ -53,7 +54,7 @@ function Contenido() {
         <Route path="/privacidad"   element={<PrivacidadStitch />} />
         <Route path="*"             element={<NotFound />} />
       </Routes>
-      {esStitch && <StitchInteractions key={pathname} />}
+      {esStitch && pathname !== '/' && <StitchInteractions key={pathname} />}
     </>
   );
 }
