@@ -93,7 +93,9 @@ def index():
     f = FRONTEND / "index.html"
     if not f.is_file():
         raise HTTPException(status_code=404, detail="Frontend no construido (npm run build)")
-    return FileResponse(f)
+    # sin caché: el index cambia en cada build y los assets llevan hash en
+    # el nombre; cachear el index deja al visitante con la versión vieja.
+    return FileResponse(f, headers={"Cache-Control": "no-cache"})
 
 
 if (FRONTEND / "static").is_dir():
@@ -115,4 +117,4 @@ if IS_SPA:
         f = FRONTEND / "index.html"
         if not f.is_file():
             raise HTTPException(status_code=404, detail="Frontend no construido (npm run build)")
-        return FileResponse(f)
+        return FileResponse(f, headers={"Cache-Control": "no-cache"})
